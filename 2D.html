@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Art</title>
+    <!-- The style.css file allows you to change the look of your web pages.
+         If you include the next line in all your web pages, they will all share the same look.
+         This makes it easier to make new pages for your site. -->
+    <link href="style.css" rel="stylesheet" type="text/css" media="all">
+    <link href="gallery.css" rel="stylesheet" type="text/css" media="all">
+    <style>
+      .artbook-modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+      .artbook-modal-overlay.show {
+        display: flex;
+      }
+      .artbook-modal-box {
+        position: relative;
+        background: rgba(255, 245, 249, 0.98);
+        border: 5px solid white;
+        outline: 3px dashed #ffb6c1;
+        border-radius: 18px;
+        padding: 20px;
+        width: min(92vw, 960px);
+        max-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+      }
+      .artbook-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        color: #d380a1;
+      }
+      .artbook-modal-header h3 {
+        margin: 0;
+        font-size: 22px;
+      }
+      .artbook-scroll-hint {
+        font-size: 14px;
+        color: #ad6d8a;
+        margin-bottom: 8px;
+        text-align: right;
+      }
+      .artbook-strip {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 10px;
+        align-items: center;
+      }
+      .artbook-strip img {
+        max-height: 66vh;
+        max-width: 82vw;
+        width: auto;
+        height: auto;
+        flex-shrink: 0;
+        scroll-snap-align: center;
+        border-radius: 10px;
+        border: 3px solid white;
+        box-shadow: 0 3px 10px rgba(211, 128, 161, 0.25);
+        cursor: pointer;
+      }
+      .artbook-close-btn {
+        background: #ffb6c1;
+        color: white;
+        border: 2px solid white;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .artbook-close-btn:hover {
+        background: #ff6699;
+      }
+      .artbook-trigger {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+                    
+                  <div class="popup" id="videoPopup">
+                    <span class="close-btn" onclick="closePopup()">✖</span>
+                    <video id="popupVideo" controls></video>
+                  </div>
+
+                  <div class="artbook-modal-overlay" id="artbookModal" onclick="if(event.target===this) closeArtbook()">
+                    <div class="artbook-modal-box">
+                      <div class="artbook-modal-header">
+                        <h3>Concept Artbook</h3>
+                        <button class="artbook-close-btn" onclick="closeArtbook()">✕ Close</button>
+                      </div>
+                      <div class="artbook-scroll-hint">Scroll → (click any page to view full size)</div>
+                      <div class="artbook-strip" id="artbookStrip"></div>
+                    </div>
+                  </div>
+                  
+    <div class="container">
+        <div class="left-column">
+          <div class="left-inner">
+          
+            <div class="info-box">
+              <div class="info-text">
+                  <div class="lang-en">
+                      <p>Here is where I will store my 2D artworks. I draw mostly on my iPad and am a fan of drawing characters ^_^</p>
+                      <p>Click to view in a new tab! <img src="icons/strawberry2.gif" alt="bear" class="icon"></p>
+                  </div>
+                  <div class="lang-zh">
+                      <p>这里是我存放2D作品的地方！我主要用iPad画画，很喜欢画角色 ^_^</p>
+                      <p>点开图片可以在新标签页查看！<img src="icons/strawberry2.gif" alt="bear" class="icon"></p>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="nav-box">
+          <button onclick="showGallery('illustrations'); updateInfoText('illustrations')">
+              <span class="lang-en">Illustrations</span>
+              <span class="lang-zh">插画</span>
+          </button>
+          <button onclick="showGallery('animations'); updateInfoText('animations')">
+              <span class="lang-en">Anim/Vids</span>
+              <span class="lang-zh">动画/视频</span>
+          </button>
+          <button onclick="showGallery('miscellaneous'); updateInfoText('miscellaneous')">
+              <span class="lang-en">Miscellaneous</span>
+              <span class="lang-zh">其他</span>
+          </button>
+            </div>
+          </div>
+        </div>
+    
+        <div class="gallery-box">
+          <div class="gallery-inner">
+            <div id="gallery-content" class="gallery-grid">
+            </div>
+            <div id="video-content" class="video-grid">
+            </div>
+          </div>
+        </div>
+
+    </div>
+    
+    <a href="main.html" class="swinging-button">
+        <img src="backbtn.png" alt="Back Home">
+    </a>
+    
+    <script>
+      const buttons = document.querySelectorAll('.nav-box button');
+      
+      buttons.forEach(button => {
+          button.addEventListener('click', function() {
+              buttons.forEach(btn => btn.classList.remove('selected'));
+              button.classList.add('selected');
+              
+              const category = button.getAttribute('onclick').match(/showGallery\('(.+?)'\)/)[1];
+              showGallery(category);
+              updateInfoText(category);
+          });
+      });
+      
+      window.onload = function() {
+          const defaultButton = document.querySelector('.nav-box button');
+          if (defaultButton) {
+              defaultButton.classList.add('selected');
+              const initialCategory = defaultButton.getAttribute('onclick').match(/showGallery\('(.+?)'\)/)[1];
+              showGallery(initialCategory); 
+          }
+      }
+
+
+    function showGallery(category) {
+      const galleryContent = document.getElementById('gallery-content');
+      const videoContent = document.getElementById('video-content');
+      
+      videoContent.style.display = 'none';
+      galleryContent.style.display = 'none'; 
+    
+
+        if (category === 'illustrations') {
+          galleryContent.style.display = 'grid'; 
+          galleryContent.innerHTML = `
+              <div class="gallery-item artbook-trigger" onclick="openArtbook()">
+                  <div class="gallery-content-box">
+                      <img src="2D/ConceptArt/cover.webp" class="art" alt="Concept Artbook" loading="lazy">
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">concept artbook (click to flip through! 20 pages)</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/dressupchara1.webp" target="_blank">
+                          <img src="2D/dressupchara1.webp" class="art" alt="Dress Up Character Concept 1" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">dress up game character concept art</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/dressupchara2.webp" target="_blank">
+                          <img src="2D/dressupchara2.webp" class="art" alt="Dress Up Character Concept 2" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">dress up game character concept art</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/dressupenvironment1.webp" target="_blank">
+                          <img src="2D/dressupenvironment1.webp" class="art" alt="Dress Up Environment 1" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">dress up game environment concept</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/dressupenvironment2.webp" target="_blank">
+                          <img src="2D/dressupenvironment2.webp" class="art" alt="Dress Up Environment 2" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">dress up game environment concept</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/dressupenvironment3.webp" target="_blank">
+                          <img src="2D/dressupenvironment3.webp" class="art" alt="Dress Up Environment 3" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">dress up game environment concept</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/zine.webp" target="_blank">
+                          <img src="2D/zine.webp" class="art" alt="Dress Up Promo Zine" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">zine for dress up game promotion</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/comm9.webp" target="_blank">
+                          <img src="2D/comm9.webp" class="art" alt="Commission Work" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">commission work (<a href="https://vgen.co/jokiruru/portfolio" target="_blank" rel="noopener noreferrer">vgen portfolio ↗</a>)</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/comm10.webp" target="_blank">
+                          <img src="2D/comm10.webp" class="art" alt="Commission Work" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">commission work</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/comm1.webp" target="_blank">
+                          <img src="2D/comm1.webp" class="art" alt="Commission Work" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">commission work</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/comm2.webp" target="_blank">
+                          <img src="2D/comm2.webp" class="art" alt="Commission Work" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">commission work</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/comm3.webp" target="_blank">
+                          <img src="2D/comm3.webp" class="art" alt="Commission Work" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">commission work</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/comm4.webp" target="_blank">
+                          <img src="2D/comm4.webp" class="art" alt="Commission Work" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">commission work</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/comm6.webp" target="_blank">
+                          <img src="2D/comm6.webp" class="art" alt="Commission Work" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">commission work</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/comm7.webp" target="_blank">
+                          <img src="2D/comm7.webp" class="art" alt="Commission Work" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">commission work</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/zeldafinal.webp" target="_blank">
+                          <img src="2D/zeldafinal.webp" class="art" alt="Zelda Redesign" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">lolita princess zelda redesign (final)</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/zeldasketches.webp" target="_blank">
+                          <img src="2D/zeldasketches.webp" class="art" alt="Zelda Redesign Sketches" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">princess zelda redesign sketches</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/vfxconcept.webp" target="_blank">
+                          <img src="2D/vfxconcept.webp" class="art" alt="Spell VFX Concept" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">madoka spell vfx concept</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/GameConcept.webp" target="_blank">
+                          <img src="2D/GameConcept.webp" class="art" alt="game concept1" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">mock title screen for my senior studio pitch</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/gameconcept2.webp" target="_blank">
+                          <img src="2D/gameconcept2.webp" class="art" alt="game concept2" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">another concept art</p>
+                      </div>
+                  </div>
+              </div>
+          
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kuu4.webp" target="_blank">
+                          <img src="2D/kuu4.webp" class="art" alt="drawing of kuu" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">kuu in my clothes^_^</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/codegeass.webp" target="_blank">
+                          <img src="2D/codegeass.webp" class="art" alt="suzaeuphie" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">suzaku and euphemia... i was rewatching code geass</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kzscr10.webp" target="_blank">
+                          <img src="2D/kzscr10.webp" class="art" alt="kzscr10" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">kzscr</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kzscr11.webp" target="_blank">
+                          <img src="2D/kzscr11.webp" class="art" alt="kzscr11" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">kzscr</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kuu.webp" target="_blank">
+                          <img src="2D/kuu.webp" class="art" alt="drawing of kuu" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">kuu</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/ruti1.webp" target="_blank">
+                          <img src="2D/ruti1.webp" class="art" alt="ruti" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">ruti</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kuu2.webp" target="_blank">
+                          <img src="2D/kuu2.webp" class="art" alt="kuu" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">kuu</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/rutikuudream.webp" target="_blank">
+                          <img src="2D/rutikuudream.webp" class="art" alt="rutikuu...." loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">rutikuu game cover....</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kuu3.png" target="_blank">
+                          <img src="2D/kuu3.png" class="art" alt="pixel kuu" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">pixel kuu</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kzscr2.webp" target="_blank">
+                          <img src="2D/kzscr2.webp" class="art" alt="kzscr chu" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">kzscr chu</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kzscr1.webp" target="_blank">
+                          <img src="2D/kzscr1.webp" class="art" alt="kzscr" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">kzscr</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/lodish.webp" target="_blank">
+                          <img src="2D/lodish.webp" class="art" alt="lodish" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">lodish</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/lodish2.webp" target="_blank">
+                          <img src="2D/lodish2.webp" class="art" alt="cope" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">lodish comfort</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/rutikuukitchen.webp" target="_blank">
+                          <img src="2D/rutikuukitchen.webp" class="art" alt="rutikuu.. drawing i did for the theme green" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">rutikuu drawing i did for the theme green</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/ruti2.webp" target="_blank">
+                          <img src="2D/ruti2.webp" class="art" alt="ruti2" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">ruti yayy</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/karin.webp" target="_blank">
+                          <img src="2D/karin.webp" class="art" alt="karin" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">karin</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kzscr7.webp" target="_blank">
+                          <img src="2D/kzscr7.webp" class="art" alt="kzscr" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">kzscr</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kzscr6.webp" target="_blank">
+                          <img src="2D/kzscr6.webp" class="art" alt="kzscr" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">kzscr</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="gallery-item">
+                  <div class="gallery-content-box">
+                      <a href="2D/kzscr3.webp" target="_blank">
+                          <img src="2D/kzscr3.webp" class="art" alt="kzscr" loading="lazy">
+                      </a>
+                      <img src="lace.png" class="divider" alt="">
+                      <div class="description-box">
+                          <p class="description">kzscr</p>
+                      </div>
+                  </div>
+              </div>
+          `;
+          } else if (category === 'animations') {
+              videoContent.style.display = 'flex'; 
+                  videoContent.innerHTML = `
+                  
+                       <div class="video-item">
+                          <div class="gallery-video lang-en" onclick="openPopupVimeo('https://player.vimeo.com/video/1116592677?h=1081f4cf65')">
+                              <img src="video/sinkingtown.webp" alt="Sinking Town Thumbnail">
+                              <div class="play-button"></div>
+                          </div>
+                      
+                          <div class="video-description-box">
+                              <h3 class="gallery-header">
+                                  <img src="icons/melody45.gif" alt="melodyopen" class="icon"> 
+                                  <span class="lang-en">Sinking Town</span>
+                                  <img src="icons/melody46.gif" alt="melodyclose" class="icon">
+                              </h3>
+                              <div class="lang-en">
+                                  <p class="gallery-description">One of my favorite trends everrrrrrr</p>
+                                  <p class="gallery-description">I absolutely loved how creative people were with this.. I loved the music as well as the theatre-like themes Huge fan Huge fan</p>
+                              </div>
+                          </div>
+                      </div>
+                  
+                      <div class="video-item">
+                          <div class="gallery-video lang-en" onclick="openPopupVimeo('https://player.vimeo.com/video/1116592798?h=f7e68e814f')">
+                              <img src="video/karma.webp" alt="Karma Thumbnail">
+                              <div class="play-button"></div>
+                          </div>
+                      
+                          <div class="video-description-box">
+                              <h3 class="gallery-header">
+                                  <img src="icons/melody45.gif" alt="melodyopen" class="icon"> 
+                                  <span class="lang-en">Karma</span>
+                                  <img src="icons/melody46.gif" alt="melodyclose" class="icon">
+                              </h3>
+                              <div class="lang-en">
+                                  <p class="gallery-description">A sort of redraw of Karma (Alien Stage) with my characters</p>
+                                  <p class="gallery-description">I was artblocked and just wanted some direction on what to draw.. I loveddd this scene (and the music right after this part) so Yep!</p>
+                              </div>
+                          </div>
+                      </div>
+                  
+                      <div class="video-item">
+                          <div class="gallery-video lang-en" onclick="openPopupVimeo('https://player.vimeo.com/video/1116592548?h=05a6bed6c5')">
+                              <img src="video/tmhts.webp" alt="TMHTS Thumbnail">
+                              <div class="play-button"></div>
+                          </div>
+                      
+                          <div class="video-description-box">
+                              <h3 class="gallery-header">
+                                  <img src="icons/melody45.gif" alt="melodyopen" class="icon"> 
+                                  <span class="lang-en">Teach Me How to Scream</span>
+                                  <img src="icons/melody46.gif" alt="melodyclose" class="icon">
+                              </h3>
+                              <div class="lang-en">
+                                  <p class="gallery-description">A trend using Teach Me How to Scream by Brokencyde!</p>
+                                  <p class="gallery-description">I really loved the tweening method people did with the rolling over motion and wanted to try it myself!!! I'm not really a huge enthusiast of tweening but it was fun.</p>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      
+                      <div class="video-item">
+                          <div class="gallery-video lang-en" onclick="openPopupVimeo('https://player.vimeo.com/video/1067995536?h=500100cbd0')">
+                              <img src="video/vidthumbnail2.jpg" alt="WackyWorld Thumbnail">
+                              <div class="play-button"></div>
+                          </div>
+                          
+                       <div class="gallery-video lang-zh" 
+                           onclick="openPopupVimeo('https://player.bilibili.com/player.html?isOutside=true&aid=114412610390678&bvid=BV18QLCzhEcU&cid=29649735277&p=1')">
+                          <img src="video/vidthumbnail2.jpg" alt="Wackyworld">
+                          <div class="play-button"></div>
+                       </div>
+                      
+                          <div class="video-description-box">
+                              <h3 class="gallery-header">
+                                  <img src="icons/melody45.gif" alt="melodyopen" class="icon"> 
+                                  <span class="lang-en">Wacky World</span>
+                                  <span class="lang-zh">古怪世界</span>
+                                  <img src="icons/melody46.gif" alt="melodyclose" class="icon">
+                              </h3>
+                              <div class="lang-en">
+                                  <p class="gallery-description">A trend with the audio Wacky World by ZAMination.</p>
+                                  <p class="gallery-description">I thought it was really cute and wanted to draw my character in my favorite media...</p>
+                              </div>
+                              <div class="lang-zh">
+                                  <p class="gallery-description">这是用ZAMination的《Wacky World》音频制作的流行趋势作品！</p>
+                                  <p class="gallery-description">我觉得这个趋势超——可爱！所以把我的角色画进了喜欢的作品里...</p>
+                              </div>
+                          </div>
+                      </div>
+                      
+                              
+                  <div class="video-item">
+                    <div class="gallery-video lang-en" onclick="openPopupVimeo('https://player.vimeo.com/video/1068225393?h=da7dd894e5')">
+                        <img src="video/monitoring.jpg" alt="Monitoring Thumbnail">
+                        <div class="play-button"></div>
+                    </div>
+                    
+                    <div class="gallery-video lang-zh" 
+                           onclick="openPopupVimeo('https://player.bilibili.com/player.html?isOutside=true&aid=114412610456765&bvid=BV1SQLCzhEAr&cid=29649797626&p=1')">
+                          <img src="video/monitoring.jpg" alt="Monitoring Thumbnail">
+                          <div class="play-button"></div>
+                    </div>
+                    
+                    <div class="video-description-box">
+                        <h3 class="gallery-header">
+                            <img src="icons/melody45.gif" alt="melodyopen" class="icon">
+                            <span class="lang-en">Monitoring</span>
+                            <span class="lang-zh">监控中</span>
+                            <img src="icons/melody46.gif" alt="melodyclose" class="icon">
+                        </h3>
+                        <div class="lang-en">
+                            <p class="gallery-description">Another animation with the song Monitoring by Deco27*! The first half is inspired by the music video and the second half I just wanted to experiment</p>
+                        </div>
+                        <div class="lang-zh">
+                            <p class="gallery-description">这是用Deco27*的《Monitoring》制作的动画！前半部分参考了原版MV，后半部分则是我的自由发挥实验</p>
+                        </div>
+                    </div>
+                </div>
+                
+                  
+                  <div class="video-item">
+                      <div class="gallery-video lang-en" onclick="openPopupVimeo('https://player.vimeo.com/video/1067995514?h=19b2202126')">
+                          <img src="video/killingtime.jpg" alt="Animation 3 Thumbnail">
+                          <div class="play-button"></div>
+                      </div>
+                      
+                      <div class="gallery-video lang-zh" 
+                             onclick="openPopupVimeo('https://player.bilibili.com/player.html?isOutside=true&aid=114412593612180&bvid=BV1b9LCzFEax&cid=29649667918&p=1')">
+                          <img src="video/killingtime.jpg" alt="Animation 3 Thumbnail">
+                            <div class="play-button"></div>
+                      </div>
+                      
+                      <div class="video-description-box">
+                          <h3 class="gallery-header">
+                              <img src="icons/melody45.gif" alt="melodyopen" class="icon">
+                              <span class="lang-en">Killing Time</span>
+                              <span class="lang-zh">消磨时光</span>
+                              <img src="icons/melody46.gif" alt="melodyclose" class="icon">
+                          </h3>
+                          <div class="lang-en">
+                              <p class="gallery-description">A video made to the song Killing Time by Magdalena Bay. They make my favorite songs and this part really stuck with me. I also wanted to do something with the 3D environment I was building for class.</p>
+                          </div>
+                          <div class="lang-zh">
+                              <p class="gallery-description">以Magdalena Bay的《Killing Time》创作的视频。他们的歌是我的最爱，这段旋律让我特别有感触。同时也想展示我为课程制作的3D场景。</p>
+                          </div>
+                      </div>
+                  </div>
+                
+                  
+                  <div class="video-item">
+                      <div class="gallery-video lang-en" onclick="openPopupVimeo('https://player.vimeo.com/video/1068226196?h=3b733930d2')">
+                          <img src="video/holygrail.jpg" alt="Animation 4 Thumbnail">
+                          <div class="play-button"></div>
+                      </div>
+                      
+                      <div class="gallery-video lang-zh" 
+                           onclick="openPopupVimeo('https://player.bilibili.com/player.html?isOutside=true&aid=114412610389203&bvid=BV18QLCzhEu4&cid=29649797724&p=1')">
+                          <img src="video/holygrail.jpg" alt="Animation 4 Thumbnail">
+                          <div class="play-button"></div>
+                      </div>
+                      
+                      <div class="video-description-box">
+                          <h3 class="gallery-header">
+                              <img src="icons/melody45.gif" alt="melodyopen" class="icon">
+                              <span class="lang-en">Holy Grail</span>
+                              <span class="lang-zh">圣杯</span>
+                              <img src="icons/melody46.gif" alt="melodyclose" class="icon">
+                          </h3>
+                          <div class="lang-en">
+                              <p class="gallery-description">Another trend with Cuphead Rap by JTmusic. I wanted to learn tweening and animating in after effects.. it was fun to make</p>
+                          </div>
+                          <div class="lang-zh">
+                              <p class="gallery-description">这是JTmusic《茶杯头说唱》的另一个二创作品。主要想练习After Effects的补间动画技巧...制作过程非常有趣！</p>
+                          </div>
+                      </div>
+                  </div>
+                  
+                  
+                  <div class="video-item">
+                      <div class="gallery-video lang-en" onclick="openPopupVimeo('https://player.vimeo.com/video/1068226350?h=f10678a02b')">
+                          <img src="video/nostalgia.jpg" alt="Animation 5 Thumbnail">
+                          <div class="play-button"></div>
+                      </div>
+                      <div class="gallery-video lang-zh" 
+                           onclick="openPopupVimeo('https://player.bilibili.com/player.html?isOutside=true&aid=114412341955156&bvid=BV1XFLrztEbJ&cid=29649407755&p=1')">
+                          <img src="video/nostalgia.jpg" alt="Nostalgia">
+                          <div class="play-button"></div>
+                      </div>
+                      
+                      
+                      <div class="video-description-box">
+                          <h3 class="gallery-header">
+                              <img src="icons/melody45.gif" alt="melodyopen" class="icon">
+                              <span class="lang-en">Nostalgia</span>
+                              <span class="lang-zh">怀旧</span>
+                              <img src="icons/melody46.gif" alt="melodyclose" class="icon">
+                          </h3>
+                          <div class="lang-en">
+                              <p class="gallery-description">An edit of my characters with some drawings I made of them. The song is Nostalgia by Chill Aqua</p>
+                          </div>
+                          <div class="lang-zh">
+                              <p class="gallery-description">我的角色们和他们的插画合集，背景音乐是Chill Aqua的《Nostalgia》</p>
+                          </div>
+                      </div>
+                  </div>
+                  
+                  <div class="video-item">
+                      <div class="gallery-video" onclick="openPopupVimeo('https://player.vimeo.com/video/1068225615?h=7447d6fea1')">
+                          <img src="video/kuutween.jpg" alt="Animation 6 Thumbnail">
+                          <div class="play-button"></div>
+                      </div>
+                      <div class="video-description-box">
+                          <h3 class="gallery-header">
+                              <img src="icons/melody45.gif" alt="melodyopen" class="icon">
+                              <span class="lang-en">Kuu Tween</span>
+                              <span class="lang-zh">Kuu补间动画</span>
+                              <img src="icons/melody46.gif" alt="melodyclose" class="icon">
+                          </h3>
+                          <div class="lang-en">
+                              <p class="gallery-description">I wanted to practice tweening 2D art using After Effects! Song is Glitter by lexycat</p>
+                          </div>
+                          <div class="lang-zh">
+                              <p class="gallery-description">用After Effects练习2D补间动画！背景音乐是lexycat的《Glitter》</p>
+                          </div>
+                      </div>
+                  </div>
+                  
+                  <div class="video-item">
+                      <div class="gallery-video" onclick="openPopupVimeo('https://player.vimeo.com/video/1068226294?h=8ebf4290ec')">
+                          <img src="video/rutitween.jpg" alt="Animation 7 Thumbnail">
+                          <div class="play-button"></div>
+                      </div>
+                      <div class="video-description-box">
+                          <h3 class="gallery-header">
+                              <img src="icons/melody45.gif" alt="melodyopen" class="icon">
+                              <span class="lang-en">Ruti Tween</span>
+                              <span class="lang-zh">Ruti补间动画</span>
+                              <img src="icons/melody46.gif" alt="melodyclose" class="icon">
+                          </h3>
+                          <div class="lang-en">
+                              <p class="gallery-description">Matching tween practice with Ruti. Song is Twinkle Winkle by Goreshit</p>
+                          </div>
+                          <div class="lang-zh">
+                              <p class="gallery-description">Ruti的配套补间动画练习，背景音乐是Goreshit的《Twinkle Winkle》</p>
+                          </div>
+                      </div>
+                  </div>
+                
+                `;
+
+              } else if (category === 'miscellaneous') {
+                  galleryContent.style.display = 'grid';
+                  galleryContent.innerHTML = `
+                      <div class="gallery-item">
+                          <div class="gallery-content-box">
+                              <a href="2D/bookvector.jpg" target="_blank">
+                                  <img src="2D/bookvector.jpg" class="art" alt="bookvector" loading="lazy">
+                              </a>
+                              <img src="lace.png" class="divider" alt="">
+                              <div class="description-box">
+                                  <p class="description">book vector UI art</p>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <div class="gallery-item">
+                          <div class="gallery-content-box">
+                              <a href="2D/rutikuuvector.jpg" target="_blank">
+                                  <img src="2D/rutikuuvector.jpg" class="art" alt="bookvector" loading="lazy">
+                              </a>
+                              <img src="lace.png" class="divider" alt="">
+                              <div class="description-box">
+                                  <p class="description">character vector art</p>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <div class="gallery-item">
+                          <div class="gallery-content-box">
+                              <a href="2D/menu.webp" target="_blank">
+                                  <img src="2D/menu.webp" class="art" alt="menu" loading="lazy">
+                              </a>
+                              <img src="lace.png" class="divider" alt="">
+                              <div class="description-box">
+                                  <p class="description">menu</p>
+                              </div>
+                          </div>
+                      </div>
+                  `;
+              }
+          }
+          
+           function openPopupVimeo(videoUrl) {
+             var overlay = document.createElement("div");
+            overlay.classList.add("popup-overlay", "show");
+            document.body.appendChild(overlay);
+            
+            var popup = document.createElement("div");
+            popup.classList.add("popup");
+            
+            var iframe = document.createElement("iframe");
+            iframe.src = videoUrl;
+            iframe.frameBorder = "0";
+            iframe.allow = "autoplay; fullscreen; picture-in-picture";
+            
+            iframe.style.width = "80vw";
+            iframe.style.height = "45vw"; 
+        
+            iframe.style.maxHeight = "80vh"; 
+        
+            popup.appendChild(iframe);
+        
+            var closeButton = document.createElement("button");
+            closeButton.textContent = "Close";
+            closeButton.classList.add("close-button");
+            closeButton.onclick = function() {
+                document.body.removeChild(popup);
+                document.body.removeChild(overlay);
+            };
+            popup.appendChild(closeButton);
+        
+            document.body.appendChild(popup);
+        
+            popup.style.display = "flex";
+        }
+          
+            function openArtbook() {
+                const strip = document.getElementById("artbookStrip");
+                if (!strip.childElementCount) {
+                    for (let i = 1; i <= 20; i++) {
+                        const img = document.createElement("img");
+                        img.src = `2D/ConceptArt/${i}.webp`;
+                        img.alt = `Concept Artbook Page ${i}`;
+                        img.loading = "lazy";
+                        img.addEventListener("click", () => window.open(img.src, "_blank"));
+                        strip.appendChild(img);
+                    }
+                }
+                document.getElementById("artbookModal").classList.add("show");
+            }
+
+            function closeArtbook() {
+                document.getElementById("artbookModal").classList.remove("show");
+            }
+
+            function closePopup() {
+                let popup = document.getElementById("videoPopup");
+                let video = document.getElementById("popupVideo");
+                video.pause();
+                video.src = "";
+                popup.classList.remove("show");
+            }
+          
+            document.addEventListener("keydown", function(event) {
+                if (event.key === "Escape") {
+                    closePopup();
+                    closeArtbook();
+                }
+            });
+          
+            document.getElementById("videoPopup").addEventListener("click", function(event) {
+                if (event.target === this) {
+                    closePopup();
+                }
+            });
+            
+function updateInfoText(category) {
+    const infoText = document.querySelector('.info-text');
+    const currentLang = localStorage.getItem("preferredLanguage") || "en";
+    
+    // Create fresh content
+    let content = '';
+    
+    if (category === 'illustrations') {
+        content = currentLang === 'en' ? `
+            <div class="lang-en">
+                <p>Here is where I will store my 2D artworks...</p>
+                <p>Click to view in a new tab! <img src="icons/strawberry2.gif" class="icon"></p>
+            </div>
+        ` : `
+            <div class="lang-zh">
+                <p>这里是我存放2D作品的地方！...</p>
+                <p>点开图片可以在新标签页查看<img src="icons/strawberry2.gif" class="icon"></p>
+            </div>
+        `;
+    }
+    else if (category === 'animations') {
+        content = currentLang === 'en' ? `
+            <div class="lang-en">
+                <p>These are my animations and videos! I draw with Procreate and I edit in Adobe After Effects!</p>
+                <p>Click to watch! <img src="icons/melody21.gif" class="icon"></p>
+                <p>Apologies if the videos seem low-quality...</p>
+            </div>
+        ` : `
+            <div class="lang-zh">
+                <p>这些是我的动画和视频作品！...我用Procreate绘制动画，并用Adobe After Effects进行后期编辑</p>
+                <p>点击观看！<img src="icons/melody21.gif" class="icon"></p>
+                <p>如果视频看起来画质不高请见谅...</p>
+            </div>
+        `;
+    }
+    else if (category === 'miscellaneous') {
+        content = currentLang === 'en' ? `
+            <div class="lang-en">
+                <p>Miscellaneous pieces! Things I wouldn't categorize into illustrations.</p>
+                <p>View them here! <img src="icons/parfait.gif" class="icon"></p>
+            </div>
+        ` : `
+            <div class="lang-zh">
+                <p>别的做品。</p>
+                <p>在这里查看！<img src="icons/parfait.gif" class="icon"></p>
+            </div>
+        `;
+    }
+    
+    infoText.innerHTML = content;
+    }
+
+document.addEventListener("DOMContentLoaded", () => {
+    const savedLang = localStorage.getItem("preferredLanguage") || "en";
+    document.body.classList.add(savedLang);
+
+    const defaultButton = document.querySelector('.nav-box button');
+    if (defaultButton) {
+        defaultButton.classList.add('selected');
+        const initialCategory = defaultButton.getAttribute('onclick').match(/showGallery\('(.+?)'\)/)[1];
+        showGallery(initialCategory);
+        updateInfoText(initialCategory);
+    }
+
+    const toggleButton = document.getElementById("toggle-language");
+    if (toggleButton) {
+        toggleButton.textContent = savedLang === "zh" ? "English" : "中文";
+        toggleButton.addEventListener("click", () => {
+            const currentLang = document.body.classList.contains("zh") ? "zh" : "en";
+            const newLang = currentLang === "en" ? "zh" : "en";
+            document.body.classList.remove(currentLang);
+            document.body.classList.add(newLang);
+            localStorage.setItem("preferredLanguage", newLang);
+            toggleButton.textContent = newLang === "zh" ? "English" : "中文";
+
+            const selectedButton = document.querySelector('.nav-box button.selected');
+            if (selectedButton) {
+                const category = selectedButton.getAttribute('onclick').match(/showGallery\('(.+?)'\)/)[1];
+                updateInfoText(category);
+            }
+        });
+    }
+});
+</script>
+    <script src="cursorbubble.js"></script>
+  </body>
+</html>
+

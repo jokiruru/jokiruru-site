@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Delius&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet" type="text/css" media="all">
+    <link href="games.css" rel="stylesheet" type="text/css" media="all">
+    <style>
+      .game-links-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .game-link-btn {
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+        font-size: 16px;
+      }
+      .game-screenshots {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .game-screenshots img {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .video-modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+      .video-modal-overlay.show {
+        display: flex;
+      }
+      .video-modal-box {
+        position: relative;
+        background: rgba(255, 240, 245, 0.97);
+        padding: 18px;
+        border-radius: 18px;
+        border: 5px solid white;
+        outline: 3px dashed pink;
+        width: min(85vw, 900px);
+      }
+      .video-modal-box iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: none;
+        border-radius: 8px;
+        display: block;
+      }
+      .video-modal-close {
+        position: absolute;
+        top: -14px;
+        right: -14px;
+        background: hotpink;
+        color: white;
+        border: 2px solid white;
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="video-modal-overlay" id="videoModal" onclick="if(event.target===this) closeVideoModal()">
+      <div class="video-modal-box">
+        <button class="video-modal-close" onclick="closeVideoModal()">✕ Close</button>
+        <iframe id="videoModalFrame" src="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="games-container">
+      <!-- Main Panel (Displays dynamic content) -->
+      <div class="main-panel">
+        <div class="main-inner"></div>
+      </div>
+
+      <!-- Right Panel (Navigation & Info Box) -->
+      <div class="right-panel">
+        <div class="right-inner">
+          <div class="nav-box">
+              <button class="btn fill-center fill-center--pink" id="games-btn" onclick="showSection('games')">Games</button>
+              <button class="btn fill-center fill-center--pink" id="exercises-btn" onclick="showSection('exercises')">Exercises</button>
+              <button class="btn fill-center fill-center--pink" id="devlog-btn" onclick="showSection('devlog')">Devlog</button>
+          </div>
+        <div class="info-box">
+            <p id="info-text">My page with games and coding practices ^_^ I use both Unreal and Unity!</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="main.html" class="swinging-button">
+        <img src="backbtn.png" alt="Back Home" id="back-home-img">
+    </a>
+
+<script>
+    function openVideoModal(url) {
+        document.getElementById('videoModalFrame').src = url;
+        document.getElementById('videoModal').classList.add('show');
+    }
+
+    function closeVideoModal() {
+        document.getElementById('videoModalFrame').src = '';
+        document.getElementById('videoModal').classList.remove('show');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeVideoModal();
+    });
+
+    function showSection(category) {
+        const mainPanel = document.querySelector('.main-panel');
+        const isChinese = document.body.classList.contains('zh');
+
+        if (category === 'games') {
+            mainPanel.innerHTML = `
+                <h1 class="cute-header">${isChinese ? "游戏" : "Games"}</h1>
+                <div class="game-cards-container">
+                    <div class="game-card game-card--pink">
+                        <img src="games/dressupthumbnail.webp" alt="Dress Up Rutikuu" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "Dress Up Rutikuu" : "۶ৎ Dress Up Rutikuu ༉‧₊˚."}</h2>
+                        <p>${isChinese
+                            ? "在Unity中历时十周独立开发的风格化换装游戏，为毕业后期制作课程打造！包含80+风格化3D资产、自定义服装、角色绑定动画、UI、灯光与过场动画。"
+                            : "A stylized dress-up game developed independently in Unity over ten weeks for my senior post-production class! Created 80+ stylized 3D assets, character models/rigs/animations, clothing, environments, UI, and cutscenes."}</p>
+                        <div class="game-screenshots">
+                            <a href="games/dress1.webp" target="_blank"><img src="games/dress1.webp" alt="Dress Up screenshot 1" loading="lazy"></a>
+                            <a href="games/dress2.webp" target="_blank"><img src="games/dress2.webp" alt="Dress Up screenshot 2" loading="lazy"></a>
+                            <a href="games/dress3.webp" target="_blank"><img src="games/dress3.webp" alt="Dress Up screenshot 3" loading="lazy"></a>
+                            <a href="games/dress4.webp" target="_blank"><img src="games/dress4.webp" alt="Dress Up screenshot 4" loading="lazy"></a>
+                        </div>
+                        <div class="game-links-row">
+                            <button class="game-link game-link-btn" onclick="openVideoModal('https://player.vimeo.com/video/1210689050?autoplay=1')">${isChinese ? "观看演示" : "Watch Gameplay"}</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--pink">
+                        <img src="games/MemoriesWithYouThumbnail.webp" alt="Memories With You" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "Memories With You" : "˙✧˖°📷 Memories With You ༘ ⋆｡˚"}</h2>
+                        <p>${isChinese
+                            ? "为 GMTK Game Jam 2026（主题：Countdown）在4天内用Unity制作的拍照亭小游戏！在约10,600个参赛作品中获得美术第88名、叙事第216名、创意第474名。"
+                            : "Developed in Unity during GMTK Game Jam 2026 within four days for the theme Countdown! A cozy photo booth experience between two friends. Ranked #88 Artwork, #216 Narrative, and #474 Creativity out of ~10,600 entries!"}</p>
+                        <div class="game-screenshots">
+                            <a href="games/memories1.webp" target="_blank"><img src="games/memories1.webp" alt="Memories screenshot 1" loading="lazy"></a>
+                            <a href="games/memories2.webp" target="_blank"><img src="games/memories2.webp" alt="Memories screenshot 2" loading="lazy"></a>
+                            <a href="games/memories3.webp" target="_blank"><img src="games/memories3.webp" alt="Memories screenshot 3" loading="lazy"></a>
+                            <a href="games/gmtkresults.webp" target="_blank"><img src="games/gmtkresults.webp" alt="GMTK 2026 Results" loading="lazy"></a>
+                        </div>
+                        <div class="game-links-row">
+                            <a href="https://jokiruru.itch.io/memorieswithyou" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "开始游戏" : "Play on Itch.io"}</a>
+                            <button class="game-link game-link-btn" onclick="openVideoModal('https://player.vimeo.com/video/1214696877?autoplay=1')">${isChinese ? "观看演示" : "Watch Gameplay"}</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--pink">
+                        <img src="games/spinmelodythumbnail.webp" alt="Spin Melody" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "Spin Melody" : "𝄞⨾𓍢ִ໋ Spin Melody ♬⋆.˚"}</h2>
+                        <p>${isChinese
+                            ? "两人团队在一周内用Unity为 Very Serious Juniper Dev Game Jam（主题：Spin to win）制作的游戏！在约3,600个参赛作品中获得创意与主题第2名！"
+                            : "Developed in Unity during the Very Serious Juniper Dev Game Jam by a two-person team in one week (theme: Spin to win)! Placed 2nd in Creativity and Theme out of ~3,600 entries."}</p>
+                        <div class="game-screenshots">
+                            <a href="games/spin1.webp" target="_blank"><img src="games/spin1.webp" alt="Spin Melody 1" loading="lazy"></a>
+                            <a href="games/spin2.webp" target="_blank"><img src="games/spin2.webp" alt="Spin Melody 2" loading="lazy"></a>
+                            <a href="games/spin3.webp" target="_blank"><img src="games/spin3.webp" alt="Spin Melody 3" loading="lazy"></a>
+                        </div>
+                        <div class="game-links-row">
+                            <a href="https://jokiruru.itch.io/spin-melody" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "开始游戏" : "Play on Itch.io"}</a>
+                            <button class="game-link game-link-btn" onclick="openVideoModal('https://player.vimeo.com/video/1210695737?autoplay=1')">${isChinese ? "观看演示" : "Watch Gameplay"}</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--ridoace">
+                        <img src="games/waricon.webp" alt="WAR" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "WAR" : "𓊈 WAR 𓊉"}</h2>
+                        <p>${isChinese
+                            ? "两人团队在48小时内用Unreal Engine为 Global Game Jam 2026（主题：Masks）制作的恐怖游戏！我负责了25个风格化3D资产、宣传美术与预告片剪辑。"
+                            : "An Unreal Engine horror game with an identity motif created by a two-person team in 48 hours for Global Game Jam 2026 (theme: Masks). I created 25 stylized 3D assets, promo art, and edited the trailer."}</p>
+                        <div class="game-links-row">
+                            <a href="https://jokiruru.itch.io/war" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "下载游戏" : "Download on Itch.io"}</a>
+                            <button class="game-link game-link-btn" onclick="openVideoModal('https://player.vimeo.com/video/1210677011?h=bc53992e1a')">${isChinese ? "观看演示" : "Watch Gameplay"}</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--blue">
+                        <img src="games/rod3nt4.webp" alt="Project Rod3nt" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "Project Rod3nt" : "⤷ Project Rod3nt ˎˊ˗"}</h2>
+                        <p>${isChinese
+                            ? "11人毕业工作室团队历时20周用Unreal Engine开发的3D游戏，已通过SCAD Senior Studio在Steam上线！我负责了74个环境资产贴图、概念设计与宣传插画。"
+                            : "A 3D Unreal Engine game developed over 20 weeks by an 11-person SCAD Senior Studio team and released on Steam! I textured 74 environment assets in Substance Painter and created concept art and promo illustrations."}</p>
+                        <div class="game-screenshots">
+                            <a href="games/rod3nt1.webp" target="_blank"><img src="games/rod3nt1.webp" alt="Project Rod3nt 1" loading="lazy"></a>
+                            <a href="games/rod3nt2.webp" target="_blank"><img src="games/rod3nt2.webp" alt="Project Rod3nt 2" loading="lazy"></a>
+                            <a href="games/rod3nt3.webp" target="_blank"><img src="games/rod3nt3.webp" alt="Project Rod3nt 3" loading="lazy"></a>
+                        </div>
+                        <div class="game-links-row">
+                            <a href="https://store.steampowered.com/app/4558280/Project_Rod3nt/" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "在Steam查看" : "View on Steam"}</a>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--pink">
+                        <img src="games/gamethumbnail.jpg" alt="Dollhouse Gameplay" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "Dollhouse" : "𝜗𝜚 Dollhouse .𖥔 ݁ ˖"}</h2>
+                        <p>${isChinese
+                            ? "为2025年春季高级编程课程在Unreal Engine中制作的3D解谜密室逃脱游戏！独立制作了60+角色/道具/场景资产、C++/蓝图系统与Niagara特效。"
+                            : "A 3D puzzle and escape-room game developed in Unreal Engine for my Spring 2025 Advanced Programming course! Built 60+ assets, C++/Blueprint gameplay, Niagara VFX, and puzzle flow."}</p>
+                        <div class="game-links-row">
+                            <button class="game-link game-link-btn" onclick="openVideoModal('https://player.vimeo.com/video/1136316337?h=61f6c595b9')">${isChinese ? "观看演示" : "Watch Gameplay"}</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--blue">
+                        <img src="games/stars.webp" alt="Stars" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "星星" : "Stars"}</h2>
+                        <p>${isChinese ? "为我2025年冬季高级编程课程制作的Unity游戏。我与朋友合作开发了这个2.5D解谜平台游戏！虽然故事线有些仓促，但我们的重点是编程。我们共同参与了美术、3D建模和编程。" : "Game made in Unity for my winter 2025 advanced programming class. I collaborated with my friend to create this 2.5D puzzle platformer! We both contributed to artworks, 3D models, cutscenes, and programming."}</p>
+                        <div class="game-screenshots">
+                            <a href="games/stars1.webp" target="_blank"><img src="games/stars1.webp" alt="Stars 1" loading="lazy"></a>
+                            <a href="games/stars2.webp" target="_blank"><img src="games/stars2.webp" alt="Stars 2" loading="lazy"></a>
+                            <a href="games/stars3.webp" target="_blank"><img src="games/stars3.webp" alt="Stars 3" loading="lazy"></a>
+                            <a href="games/stars4.webp" target="_blank"><img src="games/stars4.webp" alt="Stars 4" loading="lazy"></a>
+                        </div>
+                        <div class="game-links-row">
+                            <a href="https://jokiruru.itch.io/stars" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "开始游戏" : "Play Now"}</a>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--bubble">
+                        <img src="games/livinginabubble.webp" alt="Living in a Bubble" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "泡泡生活" : "Living in a Bubble"}</h2>
+                        <p>${isChinese ? "在2025年全球游戏创作节（Global Game Jam）中为主题泡泡制作的Unity游戏。48小时内完成的节奏游戏，包括动画和音乐制作！我负责了项目的角色美术、UI与预告片剪辑。" : "Game made in Unity for Global Game Jam 2025 for the theme bubbles. It's a rhythm game with animations/music made in 48 hours! I worked on character art, UI, and edited the trailer."}</p>
+                        <div class="game-links-row">
+                            <a href="https://jokiruru.itch.io/living-in-a-bubble" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "开始游戏" : "Play Now"}</a>
+                            <button class="game-link game-link-btn" onclick="openVideoModal('https://player.vimeo.com/video/1210677805?h=7f49381dd9')">${isChinese ? "观看预告" : "Watch Trailer"}</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--pink">
+                        <img src="games/eternalconfection.webp" alt="Eternal Confection" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "永恒的甜点" : "Eternal Confections"}</h2>
+                        <p>${isChinese ? "我在2024年春季学期的游戏开发入门课程中制作的twine文字游戏！" : "A Twine game that I made during spring quarter of 2024 for my intro to game development class!"}</p>
+                        <p>${isChinese ? "实际上，这是我在制作这个网站之前第一次接触HTML和CSS。制作过程非常有趣，我真的非常享受<img src='icons/melody27.gif' alt='melody' class='icon'>不过由于时间紧迫，节奏和写作略显仓促...<img src='icons/sadcat.webp' alt='sadcat' class='icon'>" : "This was actually my introduction to HTML and CSS prior to making this website. It was very fun and I really really enjoyed making it<img src='icons/melody27.gif' alt='melody' class='icon'> Though the pacing and writing are unfortunately a bit rushed due to time restraints...<img src='icons/sadcat.webp' alt='sadcat' class='icon'>"}
+                        </p>
+                        <div class="game-screenshots">
+                            <a href="games/eternalconfections1.webp" target="_blank"><img src="games/eternalconfections1.webp" alt="Eternal Confections 1" loading="lazy"></a>
+                            <a href="games/eternalconfections2.webp" target="_blank"><img src="games/eternalconfections2.webp" alt="Eternal Confections 2" loading="lazy"></a>
+                            <a href="games/eternalconfections3.webp" target="_blank"><img src="games/eternalconfections3.webp" alt="Eternal Confections 3" loading="lazy"></a>
+                        </div>
+                        <div class="game-links-row">
+                            <a href="https://jokiruru.itch.io/eternal-confections" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "开始游戏" : "Play Now"}</a>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--pink">
+                        <img src="games/rollaball.webp" alt="Roll a Ball" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "滚球游戏" : "Roll a Ball"}</h2>
+                        <p>${isChinese ? "这是我在游戏技术课上用虚幻引擎5制作的一个3关滚球游戏！所有资产也是我自己做的。" : "A 3 level roll a ball game made in Unreal Engine 5 for my game tech class! I made all the assets as well."}</p>
+                        <div class="game-links-row">
+                            <a href="https://kzsclette.itch.io/roll-a-ball" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "开始游戏" : "Play Now"}</a>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--ridoace">
+                        <img src="games/ridoace.webp" alt="Ridoace" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "Ridoace RPGMaker" : "Ridoace RPGMaker"}</h2>
+                        <p>${isChinese ? "我第一次尝试制作游戏。高中最后一年时，我在两周的RPGMaker MZ免费试用期间，在空闲时间花了10天制作了这个游戏^_^ 虽然写作还不够好，但制作过程很有趣。" : "My first introduction to making games. I was really into RPGmaker games and wanted to try making one on my own. I had a two-week free trial for RPGMaker MZ and made this in 10 days during some of free time in my senior year of high school ^_^... ahh again not-awesome writing but it was fun."}</p>
+                        <div class="game-links-row">
+                            <a href="https://jokiruru.itch.io/ridoace" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "开始游戏" : "Play Now"}</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else if (category === 'exercises') {
+            mainPanel.innerHTML = `
+                <h1 class="cute-header">${isChinese ? "练习项目" : "Exercises"}</h1>
+                <div class="game-cards-container">
+                    <div class="game-card game-card--pink">
+                        <img src="games/vfx1.jpg" alt="Spell VFX" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "魔法特效 (Spell VFX)" : "જ⁀➴ Spell VFX ⋆˚꩜｡"}</h2>
+                        <p>${isChinese ? "游戏技术应用课程的特效项目，还原了《魔法少女小圆》中鹿目圆的魔法技能特效！" : "Project for Applied Principles: Game Tech. I chose to recreate Madoka's (from Madoka Magica) spell!"}</p>
+                        <div class="game-links-row">
+                            <button class="game-link game-link-btn" onclick="openVideoModal('https://player.vimeo.com/video/1116967422?h=34abadb1f6')">${isChinese ? "观看视频 1" : "Watch VFX 1"}</button>
+                            <button class="game-link game-link-btn" onclick="openVideoModal('https://player.vimeo.com/video/1116967431?h=e074c13702')">${isChinese ? "观看视频 2" : "Watch VFX 2"}</button>
+                            <a href="2D/vfxconcept.webp" target="_blank" class="game-link">${isChinese ? "查看概念图" : "View Concept"}</a>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--pink">
+                        <img src="games/dicerollerexercise.png" alt="Dice Roller" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "骰子投掷器" : "Dice Roller"}</h2>
+                        <p>${isChinese ? "一个编程练习项目。" : "A programming exercise."}</p>
+                        <div class="game-links-row">
+                            <a href="https://kzsclette.itch.io/dice-roller" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "开始游戏" : "Play Now"}</a>
+                        </div>
+                    </div>
+
+                    <div class="game-card game-card--pink">
+                        <img src="games/MarbleMaze.webp" alt="Marble Maze" class="game-image" loading="lazy">
+                        <h2>${isChinese ? "弹珠迷宫" : "Marble Maze"}</h2>
+                        <p>${isChinese ? "游戏技术课程中的练习项目。" : "marble maze from exercise in game tech"}</p>
+                        <div class="game-links-row">
+                            <a href="https://jokiruru.itch.io/marble-maze" target="_blank" rel="noopener noreferrer" class="game-link">${isChinese ? "开始游戏" : "Play Now"}</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else if (category === 'devlog') {
+            mainPanel.innerHTML = `
+                <h1 class="cute-header">${isChinese ? "开发日志" : "Devlog"}</h1>
+                <p>${isChinese ? "开发日志记录！" : "Devlog entries coming soon!"}</p>
+            `;
+        }
+
+        document.querySelectorAll('.nav-box .btn').forEach(button => {
+            button.classList.remove('active');
+        });
+
+        const activeButton = document.getElementById(category + '-btn');
+        if (activeButton) activeButton.classList.add('active');
+    }
+
+    function translateStaticText() {
+      const isChinese = document.body.classList.contains('zh');
+
+      document.getElementById('games-btn').innerText = isChinese ? "游戏" : "Games";
+      document.getElementById('exercises-btn').innerText = isChinese ? "练习项目" : "Exercises";
+      document.getElementById('devlog-btn').innerText = isChinese ? "开发日志" : "Devlog";
+
+      document.getElementById('info-text').innerText = isChinese 
+        ? "我的页面，展示游戏和编程练习 ^_^ 我使用Unreal和Unity开发！" 
+        : "My page with games and coding practices ^_^ I use both Unreal and Unity!";
+
+      const backImg = document.getElementById('back-home-img');
+      if (backImg) backImg.alt = isChinese ? "返回主页" : "Back Home";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const savedLang = localStorage.getItem("preferredLanguage") || "en";
+        document.body.classList.add(savedLang);
+        showSection('games');
+        translateStaticText();
+
+        const toggleButton = document.getElementById("toggle-language");
+        if (toggleButton) {
+            toggleButton.textContent = savedLang === "zh" ? "English" : "中文";
+            toggleButton.addEventListener("click", () => {
+                const currentLang = document.body.classList.contains("zh") ? "zh" : "en";
+                const newLang = currentLang === "en" ? "zh" : "en";
+                document.body.classList.remove(currentLang);
+                document.body.classList.add(newLang);
+                localStorage.setItem("preferredLanguage", newLang);
+                toggleButton.textContent = newLang === "zh" ? "English" : "中文";
+                translateStaticText();
+                showSection('games');
+            });
+        }
+    });
+    </script>
+  </body>
+</html>

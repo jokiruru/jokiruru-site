@@ -1,0 +1,469 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #fffafc;
+    color: #333;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+header {
+  background: #ffeef6;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2em;
+}
+
+h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+  background: #ffeef6;
+  padding: 10px 20px;
+  border-radius: 12px;
+  display: inline-block; /* so the background hugs the text */
+  color: #333;
+}
+
+
+h3 {
+  font-size: 1.4em;
+  color: #ffb6c1; 
+  margin-top: 20px;
+}
+
+.modal-content h3 {
+  font-size: 2em;
+  color: #333;
+}
+
+
+.modal-content h4 {
+  font-size: 1.1em;
+  color: #555;
+  font-style: italic;
+}
+
+
+.lang-subtitle {
+  font-size: 1.1em;
+  opacity: 0.7;
+}
+
+.interactive-site-link {
+  margin-top: 8px;
+  font-size: 0.9em;
+}
+
+.interactive-site-link a {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #f0b8c8;
+  background: rgba(255, 255, 255, 0.7);
+  color: #b5657d;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.interactive-site-link a:visited {
+  color: #b5657d;
+}
+
+.interactive-site-link a:hover {
+  background: #ffdbe6;
+  color: #8f3b57;
+}
+
+.lang-toggle {
+  margin-top: 10px;
+}
+
+button {
+  background: #ffb6c1;
+  border: none;
+  padding: 6px 12px;
+  margin: 0 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ffa3b4;
+}
+
+section {
+  padding: 10px;
+  max-width: 800px;
+  margin: auto;
+}
+
+
+.project-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* center the cards horizontally */
+  gap: 30px; /* space between them */
+  margin-top: 20px;
+}
+
+
+.project-card {
+  border: 1px solid #eee;
+  padding: 16px;
+  width: 200px; 
+  text-align: center;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 12px;
+  border-color: pink;
+  transition: transform 0.2s;
+}
+
+
+.project-card:hover {
+  transform: scale(1.05);
+}
+
+.project-card img {
+  width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+
+/* Hide by language */
+body.en .zh,
+body.zh .en {
+  display: none;
+}
+
+
+/* Modal styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  padding: 80px 0 80px 0;
+  max-height: calc(100vh - 160px);
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: auto;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 900px; /* was 600px */
+  font-size: 1.1em;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center inner content horizontally */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content img {
+  max-width: 100%;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.close {
+    position: fixed; /* Stays in the same spot on the screen */
+    right: 20px;
+    top: 20px;
+    z-index: 1001; /* Stays above the modal content */
+    
+    /* Let's make it cuter/pink to match! */
+    background-color: #ffdae0;
+    color: #d65a7d;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Circular button */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(214, 90, 125, 0.3);
+    transition: transform 0.2s;
+}
+
+.close:hover {
+    transform: scale(1.1);
+    background-color: #fff0f3;
+}
+
+footer {
+  background: #ffeef6;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}
+
+
+/* Video Popup Specific Styles */
+.video-popup {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gallery-video {
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+}
+
+.gallery-video img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-video .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background-color: rgba(255, 182, 193, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.gallery-video .play-button::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-left: 30px solid white;
+    margin-left: 5px;
+}
+
+.gallery-video:hover .play-button {
+    background-color: rgba(255, 105, 180, 0.9);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.video-embed-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 ratio */
+    height: 0;
+}
+.video-embed-container iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+}
+
+.art-gallery {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  gap: 20px;
+  align-items: center; /* vertical center just in case */
+  height: auto;         /* let gallery height match the images */
+  max-height: 80vh;     /* optional: constrain to viewport */
+  padding: 0;
+  margin: 0;
+}
+
+.art-gallery img {
+  height: auto;          /* natural height */
+  max-height: 80vh;      /* scale down if too tall */
+  width: auto;           /* natural width */
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  object-fit: contain;   /* show full image */
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+
+
+.art-gallery img:hover {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.scroll-hint {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+/* Horizontal scrollbar track */
+.art-gallery::-webkit-scrollbar {
+  height: 9px;         /* horizontal scrollbar height */
+  width: 9px;          /* vertical width won’t matter since hidden */
+}
+
+/* The draggable thumb */
+.art-gallery::-webkit-scrollbar-thumb {
+  background-color: #F1D4DF; /* thumb color */
+  border-radius: 6px;
+  border: 2px solid #fff;    /* space around thumb */
+}
+
+/* Thumb hover effect */
+.art-gallery::-webkit-scrollbar-thumb:hover {
+  background-color: #ffb6c1;
+}
+
+/* Track behind the thumb */
+.art-gallery::-webkit-scrollbar-track {
+  background-color: #ffe4eb;  /* soft lighter pink for track */
+  border-radius: 6px;
+}
+
+/* Firefox */
+.art-gallery {
+  scrollbar-width: thin;
+  scrollbar-color: #F1D4DF #ffe4eb; /* thumb color + track color */
+}
+
+.external-link-container {
+    text-align: center;
+    margin: 40px 0;
+    padding: 20px;
+    border-top: 2px dashed #ffc0cb; /* Cute dashed separator */
+}
+
+.artstation-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #ffdae0; /* Soft Pastel Pink */
+    color: #d65a7d !important; /* Deeper pink text for readability */
+    text-decoration: none;
+    border: 2px solid #ffb6c1; /* Slightly darker pink border */
+    border-radius: 30px; /* Super rounded 'pill' shape */
+    font-weight: bold;
+    font-size: 1.1em;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 0px #ffb6c1; /* Cute 'flat' shadow effect */
+}
+
+.artstation-button:hover {
+    background-color: #fff0f3;
+    transform: translateY(2px); /* Presses down like a real button */
+    box-shadow: 0 0px 0px #ffb6c1; /* Shadow disappears on click */
+    color: #ff85a2 !important;
+}
+
+
+a:link {
+  color: pink; /* unvisited link */
+}
+
+a:visited {
+  color: black; /* visited link */
+}
+
+a:hover {
+  color: hotpink; /* when mouse hovers over */
+}
+
+a:active {
+  color: deeppink; /* when clicking */
+}
+
+/* =========================
+   RESPONSIVE ADJUSTMENTS
+========================= */
+@media (max-width: 1024px) {
+  section {
+    max-width: 92vw;
+    padding: 10px 14px;
+  }
+
+  .project-list {
+    gap: 18px;
+  }
+
+  .project-card {
+    width: clamp(160px, 28vw, 210px);
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .modal {
+    padding: 28px 12px;
+    max-height: 100vh;
+    box-sizing: border-box;
+  }
+
+  .modal-content {
+    width: min(94vw, 820px);
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .art-gallery img {
+    max-width: 82vw;
+    max-height: 68vh;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  header h1 {
+    font-size: 1.6em;
+  }
+
+  h2 {
+    font-size: 1.4em;
+  }
+
+  .project-card {
+    width: calc(50% - 12px);
+    padding: 10px;
+  }
+
+  .modal-content {
+    padding: 16px;
+    font-size: 1em;
+  }
+
+  .close {
+    right: 12px;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+  }
+}
+
+

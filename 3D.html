@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jokiruru's website</title>
+    <link href="style.css" rel="stylesheet" type="text/css" media="all">
+    <link href="3Dgallery.css" rel="stylesheet" type="text/css" media="all">
+    <style>
+      .artstation-link {
+        display: inline-block;
+        margin: 14px 6px;
+        padding: 10px 18px;
+        background: #ffb6c1;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 10px;
+        border: 2px solid #d380a1;
+        font-size: 18px;
+        cursor: pointer;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .artstation-link:hover {
+        background: #d380a1;
+        transform: scale(1.05);
+      }
+      .vimeo-embed-wrap {
+        width: 90%;
+        max-width: 720px;
+        margin: 12px auto;
+        aspect-ratio: 16 / 9;
+      }
+      .vimeo-embed-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 10px;
+      }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="gallery-box">
+      <div class="gallery-inner">
+        
+        <div class="left-panel environment">
+        
+            <div class="panel-icon home" onclick="resetGallery()">
+                <img src="3D/homeicon.png" alt="Home">
+            </div>
+
+          <div class="panel-icon" onclick="showProject('dressup-env', 'Dress Up Environments',
+              `<p>Two environments I made for my dress up game in Unity. Modeled in Blender and textured in Substance Painter in the span of two weeks.</p>`,
+              `<p>为我的Unity换装游戏制作的两个场景。用Blender建模，并在Substance Painter中完成了贴图，历时两周。</p>`,
+              event)">
+              <img src="3D/kuuroom2.webp" alt="Dress Up Environments">
+          </div>
+
+          <div class="panel-icon" onclick="showProject('dollhouse', 'Dollhouse', 
+              `<p>An environment I made to accompany my animation class. I created animated props in Blender and made it a playable environment in Unreal Engine 5 to showcase my 3D character animations. I made the roof of the house in Substance Designer and textured everything in Substance Painter. I handpainted important props and also baked high poly meshes onto the low poly ones to get more details.</p>`,
+              `<p>为了配合动画课制作的环境。我在Blender中制作了可动的道具，并在Unreal Engine 5中搭建成可游玩的场景，用来展示我的3D角色动画。我用Substance Designer制作了屋顶材质，并用Substance Painter为所有物体上色。重要的道具则是手绘纹理，并且通过高模烘焙到低模来丰富细节。</p>`,
+              event)">
+              <img src="3D/dollhouseicon.webp" alt="dollhouse">
+          </div>
+
+          <div class="panel-icon" onclick="showProject('town', 'Modular Town Kit',
+              `<p>I wanted to make a modular asset kit for my portfolio class. We had five weeks to work on the project so I focused on creating low-poly variations of different floors and small decor pieces in Blender, painted base color textures in Procreate, and added details in Substance Painter. In Unreal, I added material controls for hue, saturation, and brightness.</p>`,
+              `<p>为作品集课程制作的模块化城镇资产包，历时五周。在Blender中制作低模建筑与装饰件，在Procreate中绘制基础贴图并在Substance Painter中细化，同时在Unreal中加入了色相/饱和度/亮度调节材质。</p>`,
+              event)">
+              <img src="3D/townicon.webp" alt="Modular Town Asset Pack">
+          </div>
+          
+          <div class="panel-icon" onclick="showProject('env1', 'Kuus Apartment', 
+              `<p>My environment made for a game tech class. The level is to be set in my character's apartment, which is to be dreary and cramped. I decided to go for a low-poly look because the class also required gameplay in the level. The outdoor gazebo is the area that the player can access after going to sleep in their apartment. It's a remake of my first attempt at making this same scene last year. Remake because I neglected to transfer my files on the school computer to somewhere safe (they were all deleted)
+              <img src='icons/sadcat.webp' alt='sadcat' class='icon'></p>
+              <p>On the bright side, I got a better result this time. It was fun to play with unreal lighting/post-processing to create a more dreamy atmosphere. Unfortunately, it was a last-minute decision to create this second scene so I had to cram it all in one night and will probably have to build upon it in the future.
+              <img src='icons/melody30.gif' alt='melodyroll' class='icon'></p>`,
+              `<p>为游戏技术课制作的环境，设定是在我的角色公寓内，整体气氛阴沉且狭小。因为需要加入游戏机制，我选择了低模风格。外部的凉亭是玩家在角色睡觉后可以进入的新区域。这个场景其实是去年的一个重制版，当时因为忘记把学校电脑上的文件备份，导致全部被清空了。
+              <img src='icons/sadcat.webp' alt='sadcat' class='icon'></p>
+              <p>不过这次结果反而更好！玩转了Unreal的灯光和后期处理，打造了更梦幻的氛围。只是因为临时决定加第二个场景，赶了一整个晚上，未来可能还会继续完善。
+              <img src='icons/melody30.gif' alt='melodyroll' class='icon'></p>`,
+              event)">
+              <img src="3D/gametechicon.webp" alt="Environment 1">
+          </div>
+          
+          <div class="panel-icon" onclick="showProject('env2', 'Tech Anim', 
+              'A room environment I modeled and rendered in Maya for a technical animation class. The room is based on a jirai-kei girl who likes cute things. This is one of my earlier 3D modeling projects and was very fun! (The character was often mistaken to be a self-insert but unfortunately my room is not this cute and she is simply an outlet for my interests...)',
+              '为技术动画课在Maya中建模并渲染的房间环境。灵感来自一位喜欢可爱物品的地雷系女孩。这是我早期的3D建模作品之一，非常有趣！(虽然经常被误认为是自我投射的角色，但可惜我的房间并没有这么可爱，她只是承载了我的兴趣而已...)',
+              event)">
+              <img src="3D/techanimicon.webp" alt="Environment 2">
+          </div>
+          
+          <div class="panel-icon" onclick="showProject('env3', 'Marinas Room', 
+              'Another room environment that I modeled in Maya and rendered in Unreal Engine 5 for my game art class. The prompt was to imagine/model a not yet existing environment for a character. I chose Marina Domek from Fear and Hunger: Termina as my subject since she has a polarizing aesthetic to the other environment I was building in the same quarter. (but also because I adore her)... I will be honest, I was not very proud of my final work for this class because I feel like I could’ve done better with the UVs/texturing/overall aesthetic.',
+              '另一个为游戏美术课制作的房间环境，用Maya建模并在Unreal Engine 5中渲染。作业要求是为某个角色设计一个尚不存在的环境。我选择了《Fear and Hunger: Termina》中的Marina Domek，因为她的美学风格与我同期另一个项目形成了强烈对比。(当然也因为我非常喜欢她)...老实说，我对这次成品并不是很满意，觉得无论是UV展开、纹理还是整体美术风格都有提升空间。',
+              event)">
+              <img src="3D/marinaroomicon.webp" alt="Environment 3">
+          </div>
+          
+          <div class="panel-icon" onclick="showProject('env4', 'Outdoor Gazebo', 
+              'Made for my digital design aesthetics class. My first experience with 3D modeling and setting up an UE5 scene.',
+              '为数字设计美学课制作的作品。我第一次尝试3D建模及在Unreal Engine 5中搭建场景。',
+              event)">
+              <img src="3D/ddaicon.webp" alt="Environment 4">
+          </div>
+          </div>
+          
+          <!-- CHARACTERS -->
+          <div class="left-panel characters hidden">
+
+            <div class="panel-icon home" onclick="resetGallery()">
+                <img src="3D/homeicon.png" alt="Home">
+            </div>
+
+          <div class="panel-icon" onclick="showProject('cakedoll', 'Cake Character',
+              'A character model I made for a digital sculpting class. I learned how to use ZBrush to sculpt the character, retopologized the sculpt in Maya using Quad Draw, textured in Substance Painter, and rendered in Unreal Engine.',
+              '为数字雕刻课制作的角色模型。使用ZBrush进行雕刻，在Maya中用Quad Draw重新拓扑，在Substance Painter中绘制材质并在Unreal中渲染。',
+              event)">
+              <img src="3D/CakeCharacter.webp" alt="Cake Character">
+          </div>
+
+          <div class="panel-icon" onclick="showProject('lowpolydoll', 'Lowpoly Character',
+              'A lowpoly character model I made for my digital sculpting class. I got to practice Maya again after switching to Blender for a while.',
+              '为数字雕刻课制作的低模角色模型，也是在用了一段时间Blender之后重新练习Maya的作品！',
+              event)">
+              <img src="3D/LowpolyCharacterIcon.webp" alt="Lowpoly Character">
+          </div>
+          
+          <div class="panel-icon" onclick="showProject('doll', 'Doll', 
+              'A character model I made recently for my animation class. It is my first time fully sculpting and retopologizing a human model. I used blender to model the character, Substance Painter/Procreate to texture, and plan to use Maya to rig and animate the model for gameplay. It was a very educational process, as I learned about animation topology, as well as better topology flow overall.',
+              '最近为动画课制作的角色模型。这是我第一次完整地雕刻并重新拓扑一个人形角色。建模使用了Blender，纹理用Substance Painter和Procreate绘制，接下来计划用Maya进行绑定和动画制作。整个过程让我学到了动画用拓扑和更流畅的建模流程。',
+              event)">
+              <img src="3D/Doll.webp" alt="doll">
+          </div>
+          
+          <div class="panel-icon" onclick="showProject('chara1', 'Low-Poly Kuu', 
+              'A character model I made as an entry to learning character modeling. I am also just a fan of the low-poly style and wanted to make my own characters in said style.',
+              '为了学习角色建模而制作的低模角色。我本身也很喜欢低多边形风格，所以想做属于自己的角色。',
+              event)">
+              <img src="3D/kuuicon.webp" alt="Character 1">
+          </div>
+          
+          <div class="panel-icon" onclick="showProject('chara2', 'Low-Poly Ruti', 
+              'A character model I made as an entry to learning character modeling. I am also just a fan of the low-poly style and wanted to make my own characters in said style.',
+              '为了学习角色建模而制作的低模角色。我本身也很喜欢低多边形风格，所以想做属于自己的角色。',
+              event)">
+              <img src="3D/rutiicon.webp" alt="Character 2">
+          </div>
+          </div>
+          
+          <!-- MISCELLANEOUS -->
+          <div class="left-panel miscellaneous hidden">
+
+            <div class="panel-icon home" onclick="resetGallery()">
+                <img src="3D/homeicon.png" alt="Home">
+            </div>
+          
+          <div class="panel-icon" onclick="showProject('misc1', 'Old Renders', 
+              'My first renders in Unreal Engine and Maya. I rebuilt the first render later on in my environments but it was interesting to learn about building an outdoor scene in UE5.',
+              '我第一次使用Unreal Engine和Maya进行渲染的作品。后来在制作环境项目时重建了当初的场景。这次经历让我学到了如何搭建UE5中的户外场景。',
+              event)">
+              <img src="3D/3DScene.webp" alt="Misc 1">
+          </div>
+          
+          <div class="panel-icon" onclick="showProject('3DDesign', 'Physical 3D', 
+              'Two of my projects from my 3D Design class. I tried making the gazebo that I built in my old renders and also wanted to make some desserts with clay. It was a fun but very tiring class.',
+              '3D设计课中的两个作品项目。我尝试用实体材料复刻了自己旧渲染作品中的凉亭，并且用粘土制作了一些甜点。课程很有趣但也非常耗费精力。',
+              event)">
+              <img src="3D/claymodel.webp" alt="Misc 2">
+          </div>
+        </div>
+
+        <!-- Right panel (Displays selected project) -->
+        <div class="right-panel">
+            <div id="default-project" class="project-content active">
+                <img src="hamsterjump.gif" alt="hamster">
+                <h2>
+                    <span class="lang-en">Welcome to my 3D Gallery!</span>
+                    <span class="lang-zh">欢迎来到我的3D作品画廊！</span>
+                </h2>
+                <p>
+                    <span class="lang-en">click on an icon to view project</span>
+                    <span class="lang-zh">点击图标查看项目</span>
+                </p>
+                <p>
+                    <span class="lang-en">info about each project will show up on the right panel !</span>
+                    <span class="lang-zh">每个项目的信息将显示在右侧面板！</span>
+                </p>
+            </div>
+            
+            <!-- ENVIRONMENTS -->
+            <div id="dressup-env" class="project-content">
+                <h2>
+                    <span class="lang-en">Kuu's Room</span>
+                    <span class="lang-zh">Kuu 的房间</span>
+                </h2>
+                <img src="3D/kuuroom1.webp" alt="Kuu Room 1" loading="lazy">
+                <img src="3D/kuuroom2.webp" alt="Kuu Room 2" loading="lazy">
+                <h2>
+                    <span class="lang-en">Ruti's Room</span>
+                    <span class="lang-zh">Ruti 的房间</span>
+                </h2>
+                <img src="3D/rutiroom1.webp" alt="Ruti Room 1" loading="lazy">
+                <img src="3D/rutiroom2.webp" alt="Ruti Room 2" loading="lazy">
+                <h2>
+                    <span class="lang-en">Concept Art</span>
+                    <span class="lang-zh">概念图</span>
+                </h2>
+                <img src="2D/dressupenvironment1.webp" alt="Environment Concept 1" loading="lazy">
+                <img src="2D/dressupenvironment2.webp" alt="Environment Concept 2" loading="lazy">
+                <h2>
+                    <span class="lang-en">Wireframes</span>
+                    <span class="lang-zh">线框图</span>
+                </h2>
+                <img src="3D/kuuroomwireframe.webp" alt="Kuu Room Wireframe" loading="lazy">
+                <img src="3D/rutiroomwireframe.webp" alt="Ruti Room Wireframe" loading="lazy">
+                <h2>
+                    <span class="lang-en">Flat (No Post-Process)</span>
+                    <span class="lang-zh">无后期视图</span>
+                </h2>
+                <img src="3D/kuuroomflat.webp" alt="Kuu Room Flat" loading="lazy">
+                <img src="3D/rutiroomflat.webp" alt="Ruti Room Flat" loading="lazy">
+                <h2>
+                    <span class="lang-en">Prop Close-Up</span>
+                    <span class="lang-zh">道具细节</span>
+                </h2>
+                <img src="3D/bedflat.webp" alt="Bed Flat" loading="lazy">
+                <img src="3D/bedtextured.webp" alt="Bed Textured" loading="lazy">
+                <img src="3D/bedsubstance.webp" alt="Bed Substance" loading="lazy">
+            </div>
+
+            <div id="dollhouse" class="project-content">
+                <h2>
+                    <span class="lang-en">Spring 2025</span>
+                    <span class="lang-zh">2025年春季</span>
+                </h2>
+                <img src="3D/dollhouse.webp" alt="dollhouse" loading="lazy">
+                <img src="3D/dollhouse2.webp" alt="dollhouse" loading="lazy">
+                <img src="3D/dollhouse3.webp" alt="dollhouse" loading="lazy">
+                <img src="3D/dollhouse4.webp" alt="dollhouse" loading="lazy">
+                <img src="3D/dollhouse5.webp" alt="dollhouse" loading="lazy">
+                <img src="3D/dollhouse6.webp" alt="dollhouse" loading="lazy">
+                <img src="3D/dollhouse7.webp" alt="dollhouse" loading="lazy">
+                <h2>
+                <span class="lang-en">Wireframes</span>
+                <span class="lang-zh">线框图</span>
+                </h2>
+                <img src="3D/dollhouse8.webp" alt="dollhouse" loading="lazy">
+                <h2>
+                <span class="lang-en">Prop Animations</span>
+                <span class="lang-zh">道具动画</span>
+                </h2>
+                <img src="3D/carousel.webp" alt="dollhouse carousel" loading="lazy">
+                <img src="3D/teacups.webp" alt="dollhouse teacups" loading="lazy">
+            </div>
+
+            <div id="town" class="project-content">
+                <h2>
+                    <span class="lang-en">Modular Town Asset Pack</span>
+                    <span class="lang-zh">模块化城镇资产包</span>
+                </h2>
+                <img src="3D/town1.webp" alt="Town 1" loading="lazy">
+                <img src="3D/town2.webp" alt="Town 2" loading="lazy">
+                <img src="3D/town3.webp" alt="Town 3" loading="lazy">
+                <img src="3D/town4.webp" alt="Town 4" loading="lazy">
+                <img src="3D/town5.webp" alt="Town 5" loading="lazy">
+                <h2>
+                    <span class="lang-en">Final Renders</span>
+                    <span class="lang-zh">最终渲染</span>
+                </h2>
+                <img src="3D/town6.webp" alt="Town Final 1" loading="lazy">
+                <img src="3D/town7.webp" alt="Town Final 2" loading="lazy">
+            </div>
+            
+            <div id="env1" class="project-content">
+                <h2>
+                    <span class="lang-en">Winter 2025</span>
+                    <span class="lang-zh">2025年冬季</span>
+                </h2>
+                <img src="3D/gametech2.webp" alt="Environment 1" loading="lazy">
+                <img src="3D/gametech3.webp" alt="Environment 1" loading="lazy">
+                <img src="3D/gametech4.webp" alt="Environment 1" loading="lazy">
+                <h2>
+                    <span class="lang-en">Gameplay</span>
+                    <span class="lang-zh">实机画面</span>
+                </h2>
+                <img src="3D/gametechvid.webp" alt="Apartment Gameplay" loading="lazy">
+                <h2>
+                    <span class="lang-en">Outdoor Gazebo</span>
+                    <span class="lang-zh">户外凉亭</span>
+                </h2>
+                <img src="3D/gametech.webp" alt="Environment 1" loading="lazy">
+                <img src="3D/gametech10.webp" alt="Environment 1" loading="lazy">
+                <img src="3D/gametech11.webp" alt="Environment 1" loading="lazy">
+                <img src="3D/gazeboconcept.webp" alt="Gazebo Concept" loading="lazy">
+                <img src="3D/gazeboanimation.webp" alt="Gazebo Animation" loading="lazy">
+                <h2>
+                    <span class="lang-en">Concept Art/Sketches</span>
+                    <span class="lang-zh">概念艺术/草图</span>
+                </h2>
+                <img src="3D/gametech5.webp" alt="Environment 1" loading="lazy">
+                <img src="3D/gametech6.webp" alt="Environment 1" loading="lazy">
+                <h2>
+                    <span class="lang-en">Wireframes</span>
+                    <span class="lang-zh">线框图</span>
+                </h2>
+                <img src="3D/gametech7.webp" alt="Environment 1" loading="lazy">
+                <img src="3D/gametech8.webp" alt="Environment 1" loading="lazy">
+                <img src="3D/gametech9.webp" alt="Environment 1" loading="lazy">
+            </div>
+            
+            <div id="env2" class="project-content">
+                <h2>
+                    <span class="lang-en">Fall 2024</span>
+                    <span class="lang-zh">2024年秋季</span>
+                </h2>
+                <img src="3D/techanim.webp" alt="Environment 2" loading="lazy">
+                <h2>
+                    <span class="lang-en">Sketch/Concept</span>
+                    <span class="lang-zh">草图/概念设计</span>
+                </h2>
+                <img src="3D/techanim2.webp" alt="Environment 2" loading="lazy">
+                <h2>
+                    <span class="lang-en">Blockout</span>
+                    <span class="lang-zh">初步建模</span>
+                </h2>
+                <img src="3D/techanim3.jpg" alt="Environment 2" loading="lazy">
+                <h2>
+                    <span class="lang-en">Wireframe</span>
+                    <span class="lang-zh">线框图</span>
+                </h2>
+                <img src="3D/techanim4.webp" alt="Environment 2" loading="lazy">
+                <h2>
+                    <span class="lang-en">Textured Render</span>
+                    <span class="lang-zh">带纹理渲染图</span>
+                </h2>
+                <img src="3D/techanim5.webp" alt="Environment 2" loading="lazy">
+                <h2>
+                    <span class="lang-en">Character!</span>
+                    <span class="lang-zh">角色展示！</span>
+                </h2>
+                <img src="3D/techanim6.webp" alt="Environment 2" loading="lazy">
+            </div>
+            
+            <div id="env3" class="project-content">
+                <h2>
+                    <span class="lang-en">Fall 2024</span>
+                    <span class="lang-zh">2024年秋季</span>
+                </h2>
+                <img src="3D/marinaroom.webp" alt="Environment 3" loading="lazy">
+                <div class="gif-text-container">
+                <img src="3D/marinadomek.webp" alt="Environment 3" class="left-gif" loading="lazy">
+                    <div class="text-box">
+                        <h1>Marina Domek</h1>
+                        <p>
+                            <span class="lang-en">A cultist from the game Fear and Hunger: Termina. It is one of my favorite games, and she is one of my favorite characters, so I decided to imagine/create her boarding school room for this project.</span>
+                            <span class="lang-zh">来自游戏《恐惧与饥饿：终点》的邪教徒角色。这是我最喜欢的游戏之一，而她也是我最喜欢的角色之一，因此我为这个项目想象并创造了她的寄宿学校房间。</span>
+                        </p>
+                    </div>
+                </div>
+                <h2>
+                    <span class="lang-en">Sketch/Concept</span>
+                    <span class="lang-zh">草图/概念设计</span>
+                </h2>
+                <img src="3D/marinaroom2.webp" alt="Environment 3" loading="lazy">
+                <img src="3D/marinaroom3.webp" alt="Environment 3" loading="lazy">
+                <h2>
+                    <span class="lang-en">Beauty Shot</span>
+                    <span class="lang-zh">精美展示图</span>
+                </h2>
+                <img src="3D/marinaroom4.webp" alt="Environment 3" loading="lazy">
+                <h2>
+                    <span class="lang-en">UE5 Screenshots</span>
+                    <span class="lang-zh">UE5 截图</span>
+                </h2>
+                <img src="3D/marinaroom5.webp" alt="Environment 3" loading="lazy">
+                <img src="3D/marinaroom6.webp" alt="Environment 3" loading="lazy">
+            </div>
+
+            <div id="env4" class="project-content">
+                <h2>
+                    <span class="lang-en">Outdoor Gazebo (First UE5 Scene)</span>
+                    <span class="lang-zh">户外凉亭（首个UE5场景）</span>
+                </h2>
+                <img src="3D/dda.webp" alt="Outdoor Gazebo" loading="lazy">
+            </div>
+            
+            <!-- CHARACTERS -->
+            <div id="cakedoll" class="project-content">
+                <h2>
+                    <span class="lang-en">Cake Character Model</span>
+                    <span class="lang-zh">蛋糕角色模型</span>
+                </h2>
+                <div class="vimeo-embed-wrap">
+                    <iframe src="https://player.vimeo.com/video/1171402823?h=79ad835e1f" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <h2>
+                    <span class="lang-en">Screenshots</span>
+                    <span class="lang-zh">渲染截图</span>
+                </h2>
+                <img src="3D/CakeCharaSS1.webp" alt="Cake Character 1" loading="lazy">
+                <img src="3D/CakeCharaSS2.webp" alt="Cake Character 2" loading="lazy">
+                <img src="3D/CakeCharaSS3.webp" alt="Cake Character 3" loading="lazy">
+                <img src="3D/CakeCharaSS4.webp" alt="Cake Character 4" loading="lazy">
+                <h2>
+                    <span class="lang-en">Process</span>
+                    <span class="lang-zh">制作过程</span>
+                </h2>
+                <img src="3D/CakeCharaProcess1.webp" alt="Cake Process 1" loading="lazy">
+                <img src="3D/CakeCharaProcess2.webp" alt="Cake Process 2" loading="lazy">
+                <img src="3D/CakeCharaProcess3.webp" alt="Cake Process 3" loading="lazy">
+                <img src="3D/CakeCharaProcess4.webp" alt="Cake Process 4" loading="lazy">
+                <img src="3D/CakeCharaProcess5.webp" alt="Cake Process 5" loading="lazy">
+                <img src="3D/CakeCharaProcess6.webp" alt="Cake Process 6" loading="lazy">
+                <div>
+                    <a href="https://www.artstation.com/artwork/kNkGEK" target="_blank" rel="noopener noreferrer" class="artstation-link">View Full Project on ArtStation ↗</a>
+                </div>
+            </div>
+
+            <div id="lowpolydoll" class="project-content">
+                <h2>
+                    <span class="lang-en">Lowpoly Doll Model</span>
+                    <span class="lang-zh">低模人偶角色</span>
+                </h2>
+                <img src="3D/LowpolyDoll1.webp" alt="Lowpoly Doll" loading="lazy">
+                <h2>
+                    <span class="lang-en">Process</span>
+                    <span class="lang-zh">制作过程</span>
+                </h2>
+                <img src="3D/LowpolyCharacter1.webp" alt="Lowpoly Process 1" loading="lazy">
+                <img src="3D/LowpolyCharacter2.webp" alt="Lowpoly Process 2" loading="lazy">
+                <img src="3D/LowpolyCharacter3.webp" alt="Lowpoly Process 3" loading="lazy">
+                <img src="3D/LowpolyCharacter4.webp" alt="Lowpoly Process 4" loading="lazy">
+                <img src="3D/LowpolyCharacter5.webp" alt="Lowpoly Process 5" loading="lazy">
+                <div>
+                    <a href="https://www.artstation.com/artwork/98DRNa" target="_blank" rel="noopener noreferrer" class="artstation-link">View Full Project on ArtStation ↗</a>
+                </div>
+            </div>
+
+            <div id="doll" class="project-content">
+                <img src="3D/Doll360.webp" alt="Doll" loading="lazy">
+                <img src="3D/Doll.webp" alt="Doll" loading="lazy">
+                <h2>
+                    <span class="lang-en">Wireframe</span>
+                    <span class="lang-zh">线框图</span>
+                </h2>
+                <img src="3D/DollWireframe360.webp" alt="Doll" loading="lazy">
+            </div>
+            <div id="chara1" class="project-content">
+                <h2>
+                    <span class="lang-en">Kuu Model</span>
+                    <span class="lang-zh">Kuu 模型</span>
+                </h2>
+                <img src="3D/kuu3d.webp" alt="Character 1" loading="lazy">
+                <img src="3D/kuuwireframe.webp" alt="Kuu Wireframe" loading="lazy">
+            </div>
+            <div id="chara2" class="project-content">
+                <h2>
+                    <span class="lang-en">Ruti Model</span>
+                    <span class="lang-zh">Ruti 模型</span>
+                </h2>
+                <img src="3D/ruti.webp" alt="Character 2" loading="lazy">
+                <img src="3D/rutiwireframe.webp" alt="Ruti Wireframe" loading="lazy">
+            </div>
+            
+            <!-- MISCELLANEOUS -->
+            <div id="misc1" class="project-content">
+                <h2>
+                    <span class="lang-en">Old Renders</span>
+                    <span class="lang-zh">旧作品渲染图</span>
+                </h2>
+                <img src="3D/dda.webp" alt="OldRenders" loading="lazy">
+                <img src="3D/3DScene.webp" alt="OldRenders" loading="lazy">
+                <img src="3D/cake.webp" alt="OldRenders" loading="lazy">
+                <img src="3D/flower.webp" alt="OldRenders" loading="lazy">
+            </div>
+            
+            <div id="3DDesign" class="project-content">
+                <h2>
+                    <span class="lang-en">Paper Model</span>
+                    <span class="lang-zh">纸模作品</span>
+                </h2>
+                <img src="3D/papermodel.jpeg" alt="Miscellaneous 2" loading="lazy">
+                <h2>
+                    <span class="lang-en">Clay Model</span>
+                    <span class="lang-zh">粘土模型</span>
+                </h2>
+                <img src="3D/claymodel.webp" alt="Miscellaneous 2" loading="lazy">
+            </div>
+        </div>
+      </div>
+    </div>
+        
+            <!-- 🎀 Right Side (Info Box) -->
+            <div class="right-column">
+                <div class="info-box">
+                  <div class="info-inner">
+                    <h2 class="info-header">
+                        <span class="lang-en">3D art</span>
+                        <span class="lang-zh">3D艺术作品</span>
+                    </h2>
+                    <div class="info-content">
+                        <p>
+                            <span class="lang-en">
+                                3D stuff! I use Blender and Maya for modeling. I use Photoshop/Procreate/Substance Painter/Substance Designer for texturing and I often render my projects in Unreal Engine.
+                            </span>
+                            <span class="lang-zh">
+                                3D作品展示！我使用Blender和Maya进行建模，使用Photoshop、Procreate、Substance Painter和Substance Designer进行材质制作，并经常使用Unreal Engine进行渲染。
+                            </span>
+                            <img src="icons/strawberry2.gif" alt="bear" class="icon">
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Navigation Panel -->
+            <div class="nav-panel">
+              <div class="nav-inner">
+                <!-- Buttons for different sections -->
+                <button class="btn btn-layered-3d btn-layered-3d--pink" onclick="switchGallery('environment')">
+                    <span class="lang-en">Environment</span>
+                    <span class="lang-zh">环境</span>
+                </button>
+                <button class="btn btn-layered-3d btn-layered-3d--pink" onclick="switchGallery('characters')">
+                    <span class="lang-en">Characters</span>
+                    <span class="lang-zh">角色</span>
+                </button>
+                <button class="btn btn-layered-3d btn-layered-3d--pink" onclick="switchGallery('miscellaneous')">
+                    <span class="lang-en">Miscellaneous</span>
+                    <span class="lang-zh">杂项</span>
+                </button>
+              </div>
+            </div>
+        </div>
+    </div>
+    <a href="main.html" class="swinging-button">
+        <img src="backbtn.png" alt="Back Home">
+    </a>
+
+    <script>
+function switchGallery(category) {
+    const rightPanel = document.querySelector('.right-panel');
+    if (rightPanel) rightPanel.scrollTop = 0;
+
+    document.querySelectorAll('.left-panel').forEach(panel => panel.classList.add('hidden'));
+
+    const categoryPanel = document.querySelector(`.${category}`);
+    if (categoryPanel) {
+        categoryPanel.classList.remove('hidden');
+    }
+
+    resetGallery();
+}
+
+function showProject(projectId, projectTitle, projectDescEN, projectDescZH, evt) {
+    const rightPanel = document.querySelector('.right-panel');
+    if (rightPanel) {
+        rightPanel.scrollTop = 0;
+    }
+
+    document.querySelectorAll('.project-content').forEach(project => project.classList.remove('active'));
+    const selectedProject = document.getElementById(projectId);
+    if (selectedProject) {
+        selectedProject.classList.add('active');
+        selectedProject.scrollTop = 0;
+    }
+
+    document.querySelector('.info-header').innerText = projectTitle;
+
+    const currentLang = document.body.classList.contains('zh') ? 'zh' : 'en';
+    document.querySelector('.info-box p').innerHTML = currentLang === 'zh' ? projectDescZH : projectDescEN;
+
+    document.querySelectorAll('.panel-icon').forEach(icon => icon.classList.remove('active-icon'));
+    const clickedIcon = evt?.currentTarget;
+    if (clickedIcon) {
+        clickedIcon.classList.add('active-icon');
+    }
+}
+
+function resetGallery() {
+    document.querySelectorAll('.project-content').forEach(project => project.classList.remove('active'));
+
+    const defaultProject = document.getElementById('default-project');
+    if (defaultProject) {
+        defaultProject.classList.add('active');
+    }
+
+    resetInfoPanel();
+
+    document.querySelectorAll('.panel-icon').forEach(icon => icon.classList.remove('active-icon'));
+    document.querySelector('.left-panel:not(.hidden) .panel-icon.home')?.classList.add('active-icon');
+}
+
+function resetInfoPanel() {
+    const infoPanel = document.querySelector('.right-column');
+    if (infoPanel) {
+        const isChinese = document.body.classList.contains('zh');
+        if (isChinese) {
+            infoPanel.querySelector('.info-header').innerText = "3D艺术";
+            infoPanel.querySelector('.info-box p').innerHTML = `3D作品！我使用Blender和Maya进行建模，Photoshop/Procreate/Substance Painter/Substance Designer进行纹理绘制，最终常在Unreal Engine 5中渲染<img src="icons/strawberry2.gif" alt="bear" class="icon">`;
+        } else {
+            infoPanel.querySelector('.info-header').innerText = "3D art";
+            infoPanel.querySelector('.info-box p').innerHTML = `3D stuff! I use Blender and Maya for modeling. I use Photoshop/Procreate/Substance Painter/Substance Designer for texturing and I often render my projects in Unreal Engine 5<img src="icons/strawberry2.gif" alt="bear" class="icon">`;
+        }
+    }
+}
+
+document.addEventListener("mousemove", (e) => {
+    const cursor = document.querySelector(".custom-cursor");
+    if (cursor) {
+        cursor.style.left = `${e.pageX}px`;
+        cursor.style.top = `${e.pageY}px`;
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const savedLang = localStorage.getItem("preferredLanguage") || "en";
+    document.body.classList.add(savedLang);
+    resetInfoPanel();
+
+    const toggleButton = document.getElementById("toggle-language");
+    if (toggleButton) {
+        toggleButton.textContent = savedLang === "zh" ? "English" : "中文";
+        toggleButton.addEventListener("click", () => {
+            const currentLang = document.body.classList.contains("zh") ? "zh" : "en";
+            const newLang = currentLang === "en" ? "zh" : "en";
+            document.body.classList.remove(currentLang);
+            document.body.classList.add(newLang);
+            localStorage.setItem("preferredLanguage", newLang);
+            toggleButton.textContent = newLang === "zh" ? "English" : "中文";
+            resetInfoPanel();
+        });
+    }
+});
+</script>
+    <script src="cursorbubble.js"></script>
+    <script src="textwobble.js"></script>
+</body>
+</html>

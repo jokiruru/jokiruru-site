@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>about this loser</title>
+    <link href="style.css" rel="stylesheet" type="text/css" media="all">
+    <link href="about.css" rel="stylesheet" type="text/css" media="all">
+  </head>
+  <body class="about-page">
+    <div class="curtain-overlay"></div>
+    <div class="container">
+<!-- Nav Panel -->
+<div class="nav-panel">
+    <div class="nav-button" onclick="switchTab('profile')">
+        <img src="profileicon.png" alt="profile icon">
+        <span class="lang-en">Profile</span><span class="lang-zh">个人资料</span>
+    </div>
+    <div class="nav-button" onclick="switchTab('interests')">
+        <img src="interestsicon.png" alt="interest icon">
+        <span class="lang-en">Interests</span><span class="lang-zh">兴趣爱好</span>
+    </div>
+    <div class="nav-button" onclick="switchTab('links')">
+        <img src="linksicon.png" alt="link icon">
+        <span class="lang-en">Links</span><span class="lang-zh">链接</span>
+    </div>
+    <div class="nav-button" onclick="switchTab('misc')">
+        <img src="miscicon.png" alt="misc icon">
+        <span class="lang-en">Misc</span><span class="lang-zh">杂项</span>
+    </div>
+</div>
+
+<!-- Main Panel Content -->
+<div class="main-panel">
+    <div id="profile" class="content-section active">
+        <img src="me.webp" class="profile-image">
+        <h1><span class="lang-en">Profile</span><span class="lang-zh">个人资料</span></h1>
+        <div class="content-lace-divider"></div>
+        <div class="profile-text-box">
+            <p><span class="lang-en">Hellooo I am aira and I'm a 21 yr old game dev</span><span class="lang-zh">你好呀，我是aira，今年20岁，是一名游戏开发者。</span></p>
+            <p><span class="lang-en">I drew most of the assets on this website and though I made this with the intention of it becoming a portfolio, I also wish to use this site as a personal space.</span><span class="lang-zh">我绘制了本网站的大部分素材，虽然最初打算作为作品集，但也希望它是一个属于自己的小空间。</span></p>
+            <p><span class="lang-en">My hobbies are glooming and frolicking but I also Love Love Love to learn all kinds of different digital art forms. I admire solo devs and aspire to become one that can excel at various aspects of game development ^_^</span><span class="lang-zh">我的爱好是忧郁和嬉戏，但我也超级喜欢学习各种数码艺术形式。我很崇拜独立开发者，希望自己也能成为一个在各方面都能做得很好的solo dev ^_^</span></p>
+            <p><span class="lang-en">My life revolves around 4 characters and I like to make them as adorable as possible. I love all expressive fashion, though I personally adorn cuter styles.</span><span class="lang-zh">我的生活围绕着四个角色转，且我喜欢把他们打扮得可爱极了。我喜欢所有有表现力的时尚风格，但我自己更偏爱可爱的穿搭风格。</span></p>
+            <p><span class="lang-en">I can speak English and Chinese fluently and am relatively proficient with French</span><span class="lang-zh">我能流利地使用英语和中文，也能基本使用法语交流。</span></p>
+        </div>
+    </div>
+
+    <div id="interests" class="content-section">
+        <h1><span class="lang-en">Interests</span><span class="lang-zh">兴趣爱好</span></h1>
+        <div class="content-lace-divider"></div>
+        <div class="text-box">
+            <p><span class="lang-en">I consume a lot of media but I rarely talk about or engage with them... I love anime, manga, and various TV shows.</span><span class="lang-zh">我接触了很多媒体作品，但很少讨论或参与其中……我喜欢动漫、漫画和各种电视剧。</span></p>
+            <p><span class="lang-en">I have four characters I am absolutely obsessed with, and they're not too difficult to guess. I will make dedicated pages for them here once I have the time!!!</span><span class="lang-zh">我超级超级喜欢四个角色，很容易猜到是谁！我会在有时间的时候为他们做专属页面的！！</span></p>
+        </div>
+    </div>
+
+    <div id="links" class="content-section">
+        <h1><span class="lang-en">Where to find me</span><span class="lang-zh">在哪里找到我</span></h1>
+        <div class="content-lace-divider"></div>
+        <br>
+        <div class="text-box">
+            <p><span class="lang-en">My username is jokiruru on almost every platform and I primarily post on Instagram. kzsclette on Twitter but I'm inactive. scary app. I have really bad posting anxiety.</span><span class="lang-zh">我在几乎所有平台上的用户名都是jokiruru，主要活跃在Instagram。推特上叫kzsclette，但基本不活跃了。那个app太吓人了，我有严重的发帖焦虑。</span></p>
+
+            <!-- Cute Social Media Links -->
+            <div class="social-links">
+                <a href="https://instagram.com/jokiruru" target="_blank" class="social-btn">
+                    <span class="lang-en">Instagram</span><span class="lang-zh">Instagram</span>
+                </a>
+                <a href="https://jokiruru.artstation.com/" target="_blank" class="social-btn">
+                    <span class="lang-en">ArtStation</span><span class="lang-zh">ArtStation</span>
+                </a>
+                <a href="https://jokiruru.itch.io/" target="_blank" class="social-btn">
+                    <span class="lang-en">itch.io</span><span class="lang-zh">itch.io</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="misc" class="content-section">
+        <h1><span class="lang-en">Misc</span><span class="lang-zh">杂项</span></h1>
+        <div class="content-lace-divider"></div>
+        <div class="text-box">
+            <p><span class="lang-en">I will put fun stuff here when I get the time..!!!!</span><span class="lang-zh">有时间的话我会在这里放一些有趣的小东西..!!!!</span></p>
+        </div>
+    </div>
+</div>
+</div>
+
+    <a href="index.html" class="swinging-button">
+        <img src="backbtn.png" alt="Back Home">
+    </a>
+    
+    <div id="musicplayer">
+          <div class="now-playing marquee-container">
+            <span class="marquee-text">aira playlist</span>
+          </div>
+            <div class="track-info">
+                <div class="track-name">Song Name</div>
+                <div class="track-artist"></div>
+            </div>
+ 
+            <div class="controls">
+                <div class="seeking">
+                    <div class="current-time">00:00</div>
+ 
+                    <input type="range" min="1" max="100" value="0" class="seek_slider" onchange="seekTo()">
+ 
+                    <div class="total-duration">0:00</div>
+                </div>
+ 
+                <div class="buttons">
+                    <div class="prev-track" onclick="prevTrack()">
+                        <img src="playprevbtn.png" alt="Previous" class="play-control-btn">
+                    </div>
+                
+                    <div class="playpause-track" onclick="playpauseTrack()">
+                        <img src="playbtn.png" alt="Play" class="control-btn">
+                    </div>
+                
+                    <div class="next-track" onclick="nextTrack()">
+                        <img src="playnextbtn.png" alt="Next" class="play-control-btn">
+                    </div>
+                </div>
+ 
+                <div class="volume">
+                    <div class="volume-icon">&#128362;</div>
+                    <input type="range" min="1" max="100" value="25" class="volume_slider" onchange="setVolume()"> 
+                </div>
+            </div>
+ 
+            <audio id="music" src=""></audio>
+    </div>
+    
+    <script>
+    function switchTab(tabId) {
+        // Hide all sections with animation
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.classList.remove('active');
+        });
+    
+        // Show the clicked section with animation
+        setTimeout(() => {
+            document.getElementById(tabId).classList.add('active');
+        }, 100); // Delay for smooth fade effect
+    }
+    
+    document.addEventListener("DOMContentLoaded", function () {
+        const buttons = document.querySelectorAll(".nav-button");
+    
+        buttons.forEach((button) => {
+            button.addEventListener("click", function () {
+                // Remove 'active' from all buttons
+                buttons.forEach((btn) => btn.classList.remove("active"));
+    
+                // Add 'active' to the clicked button
+                this.classList.add("active");
+            });
+        });
+    });
+
+// initiate variables
+            let now_playing = document.querySelector(".now-playing");
+            let track_name = document.querySelector(".track-name");
+            let track_artist = document.querySelector(".track-artist");
+ 
+ 
+            let playpause_btn = document.querySelector(".playpause-track");
+            let next_btn = document.querySelector(".next-track");
+            let prev_btn = document.querySelector(".prev-track");
+ 
+            let seek_slider = document.querySelector(".seek_slider");
+            let volume_slider = document.querySelector(".volume_slider");
+            let curr_time = document.querySelector(".current-time");
+            let total_duration = document.querySelector(".total-duration");
+ 
+            let track_index = 0;
+            let isPlaying = false;
+            let updateTimer;
+            
+            document.querySelector('.next-track').innerHTML = '<img src="playnextbtn.png" alt="Next" class="play-control-btn">';
+            document.querySelector('.prev-track').innerHTML = '<img src="playprevbtn.png" alt="Prev" class="play-control-btn">';
+
+ 
+            // create new audio element
+            let curr_track = document.getElementById("music");
+ 
+            //
+            // DEFINE YOUR SONGS HERE!!!!!
+            // MORE THAN FOUR SONGS CAN BE ADDED!!
+            // JUST ADD ANOTHER BRACKET WITH NAME ARTIST AND PATH
+            // CATBOX.MOE IS RECOMMENDED FOR UPLOADING MP3 FILES IF YOU DON'T HAVE NEOCITIES SUPPORTER
+            let track_list = [
+                {
+                    name:"Fantastic Fantasy",
+                    artist:"Coltemonikha",
+                    path:"https://files.catbox.moe/e70yj1.mp3"
+                },
+                {
+                    name:"You are a Worthless Child",
+                    artist:"Kikuo",
+                    path:"https://files.catbox.moe/zkhuni.mp3"
+                },
+                {
+                    name:"My Love, Marshmallow (gentle whisper)",
+                    artist:"Serani Poji",
+                    path:"https://files.catbox.moe/bezjpm.mp3"
+                },
+                {
+                    name: "Arikui Waltz",
+                    artist:"Coltemonikha",
+                    path: "https://files.catbox.moe/fs7jav.mp3",
+                },
+            ];
+            //
+            //
+            //
+            //
+            //
+ 
+            function loadTrack(track_index){
+                clearInterval(updateTimer);
+                resetValues();
+            
+                // Load a new track
+                curr_track.src = track_list[track_index].path;
+                curr_track.load();
+            
+                // Update details of the track
+                track_name.textContent = track_list[track_index].name;
+                track_artist.textContent = track_list[track_index].artist;
+                
+                now_playing.innerHTML = `<span class="marquee-text">airacore (playing ${track_index + 1} of ${track_list.length})</span>`;
+            
+                // Start seek slider update
+                updateTimer = setInterval(seekUpdate, 1000);
+            
+                // Move to next track when current finishes playing 
+                curr_track.addEventListener("ended", nextTrack);
+            }
+
+ 
+            // reset values
+            function resetValues(){
+                curr_time.textContent = "0:00";
+                total_duration.textContent = "0:00";
+                seek_slider.value = 0;
+            }
+ 
+            // load the first track in the tracklist
+            loadTrack(track_index);
+ 
+            // checks if song is playing
+            function playpauseTrack(){
+                if (!isPlaying) playTrack();
+                else pauseTrack();
+            }
+ 
+            // plays track when play button is pressed
+            function playTrack(){
+                curr_track.play();
+                isPlaying = true;
+ 
+                // replace icon with the pause icon
+                playpause_btn.innerHTML = '<img src="pausebtn.png" alt="pause" class="control-btn">';
+            }
+ 
+            // pauses track when pause button is pressed
+            function pauseTrack(){
+                curr_track.pause();
+                isPlaying = false;
+ 
+                playpause_btn.innerHTML = '<img src="playbtn.png" alt="play" class="control-btn">';
+            }
+ 
+            // moves to the next track
+            function nextTrack(){
+                if (track_index < track_list.length - 1)
+                    track_index += 1;
+                else track_index = 0;
+                loadTrack(track_index);
+                playTrack();
+            }
+ 
+            // moves to the previous track
+            function prevTrack(){
+                if (track_index > 0)
+                    track_index -= 1;
+                else track_index = track_list.length;
+                loadTrack(track_index);
+                playTrack();
+            }
+ 
+            // seeker slider
+            function seekTo(){
+                seekto = curr_track.duration * (seek_slider.value / 100);
+                curr_track.currentTime = seekto;
+            }
+ 
+            // volume slider
+            function setVolume(){
+                curr_track.volume = volume_slider.value / 100;
+            }
+ 
+            setVolume();
+ 
+            function seekUpdate(){
+                let seekPosition = 0;
+ 
+                // check if the current track duration is a legible number
+                if (!isNaN(curr_track.duration)){
+                    seekPosition = curr_track.currentTime * (100 / curr_track.duration);
+                    seek_slider.value = seekPosition;
+ 
+                    // calculate the time left and the total duration
+                    let currentMinutes = Math.floor(curr_track.currentTime / 60);
+                    let currentSeconds = Math.floor(curr_track.currentTime - currentMinutes * 60);
+                    let durationMinutes = Math.floor(curr_track.duration / 60);
+                    let durationSeconds = Math.floor(curr_track.duration - durationMinutes * 60);
+ 
+                    // adding a zero to the single digit time values
+                    if (currentSeconds < 10){ currentSeconds = "0" + currentSeconds; }
+                    if (durationSeconds < 10){ durationSeconds = "0" + durationSeconds; }
+                    if (currentMinutes < 10){ currentMinutes = currentMinutes; }
+                    if (durationMinutes < 10){ durationMinutes = durationMinutes; }
+ 
+                    curr_time.textContent = currentMinutes + ":" + currentSeconds;
+                    total_duration.textContent = durationMinutes + ":" + durationSeconds;
+                }
+            }
+
+
+    document.addEventListener("mousemove", (e) => {
+        const cursor = document.querySelector(".custom-cursor");
+        if (cursor) {
+            cursor.style.left = `${e.pageX}px`;
+            cursor.style.top = `${e.pageY}px`;
+        }
+    });
+    
+    // Language management
+document.addEventListener("DOMContentLoaded", () => {
+    const savedLang = localStorage.getItem("preferredLanguage") || "en";
+    document.body.classList.add(savedLang);
+
+    const toggleButton = document.getElementById("toggle-language");
+    if (toggleButton) {
+        toggleButton.textContent = savedLang === "zh" ? "English" : "中文";
+        toggleButton.addEventListener("click", () => {
+            const currentLang = document.body.classList.contains("zh") ? "zh" : "en";
+            const newLang = currentLang === "en" ? "zh" : "en";
+            document.body.classList.remove(currentLang);
+            document.body.classList.add(newLang);
+            localStorage.setItem("preferredLanguage", newLang);
+            toggleButton.textContent = newLang === "zh" ? "English" : "中文";
+        });
+    }
+});
+
+    </script>
+
+</body>
+</html>
