@@ -16,9 +16,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Stage clean site files for Neocities
+        run: |
+          mkdir -p _neocities_dist
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='.nojekyll' \
+            --exclude='404.html' \
+            --exclude='_neocities_dist' \
+            ./ _neocities_dist/
+
       - name: Deploy to Neocities
         uses: bcomnes/deploy-to-neocities@v2
         with:
           api_token: ${{ secrets.NEOCITIES_API_KEY }}
           cleanup: true
-          dist_dir: .
+          dist_dir: _neocities_dist
