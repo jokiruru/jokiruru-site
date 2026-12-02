@@ -492,6 +492,10 @@ button:hover, input[type="range"]:hover {
     overflow-wrap: break-word; /* newer version */
 }
 
+.mobile-warning-text {
+    display: none;
+}
+
 /* 🎀 Enter Site Link*/
 #enter-site {
     display: inline-block; 
@@ -757,8 +761,48 @@ color: #FFFFFF;
 
 @media (max-width: 600px) {
     .panel {
-        width: 96vw;
-        padding: 20px 12px;
+        width: 94vw;
+        padding: 14px;
+        background: rgba(255, 248, 252, 0.96);
+        border: 3px solid #d380a1;
+        border-image: none;
+        border-radius: 20px;
+    }
+
+    .indexkuu-image {
+        display: none;
+    }
+
+    .button-panel {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 2px solid #d380a1;
+    }
+
+    .button-panel a {
+        flex: 0 0 auto;
+        min-width: 118px;
+        height: 42px;
+        font-size: 14px;
+        margin: 2px 0;
+    }
+
+    .button-panel .icon {
+        width: 46px;
+        height: 42px;
+    }
+
+    .button-panel a span {
+        padding-left: 36px;
+    }
+
+    .flex-panel {
+        border: 2px solid #d380a1;
     }
 
     .welcome-text {
@@ -771,39 +815,53 @@ color: #FFFFFF;
         padding: 10px 12px;
     }
 
-    .button-panel a {
-        min-width: 110px;
-        height: 40px;
-        font-size: 14px;
-    }
-
-    .button-panel .icon {
-        width: 46px;
-        height: 42px;
-    }
-
-    .button-panel a span {
-        padding-left: 34px;
-    }
-
+    /* Clean mobile warning box (instead of overlapping the wide character drawing) */
     .warning-image-wrap {
-        width: 98vw;
+        width: 90vw;
+        max-width: 420px;
+        height: auto;
+        aspect-ratio: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .warning-img {
+        display: none;
+    }
+
+    .desktop-warning-text {
+        display: none;
+    }
+
+    .mobile-warning-text {
+        display: block;
+        margin: 0 0 12px 0;
+        line-height: 1.5;
     }
 
     .warning-box {
-        width: 82%;
-        padding: 0.5rem;
-        font-size: 12px;
+        position: static;
+        transform: none;
+        width: 100%;
+        box-sizing: border-box;
+        background: rgba(255, 250, 252, 0.96);
+        border: 3px solid #d380a1;
+        border-radius: 20px;
+        padding: 24px 18px;
+        box-shadow: 0 6px 20px rgba(211, 128, 161, 0.22);
+        font-size: 16px;
     }
 
     #enter-site, #portfolio-link {
-        font-size: 13px;
-        padding: 6px 12px;
+        font-size: 15px;
+        padding: 9px 18px;
+        margin: 6px 4px;
     }
 
     .custom-player {
         padding: 4px 6px;
         gap: 4px;
+        border-color: #d380a1;
     }
 
     input[type="range"] {
