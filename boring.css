@@ -433,20 +433,17 @@ footer {
 }
 
 
-a:link {
-  color: pink; /* unvisited link */
-}
-
+a:link,
 a:visited {
-  color: black; /* visited link */
+  color: #c95d7e;
 }
 
 a:hover {
-  color: hotpink; /* when mouse hovers over */
+  color: hotpink;
 }
 
 a:active {
-  color: deeppink; /* when clicking */
+  color: deeppink;
 }
 
 /* =========================
